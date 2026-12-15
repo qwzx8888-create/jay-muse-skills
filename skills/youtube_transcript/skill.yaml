@@ -1,0 +1,5 @@
+name: "youtube_transcript"
+title: "YouTube 字幕與逐字稿"
+description: "Use when the user wants YouTube subtitles, a transcript, or a summary of what a YouTube video says, including phrases like YouTube 字幕, 這領影片講啥, 影片逐字稿, or 無字幕按怎辦. Do not use for downloading videos to keep, for X posts, or for Reddit and other sites."
+category: "Work and knowledge"
+include_in_prompt: true

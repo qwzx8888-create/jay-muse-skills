@@ -1,0 +1,74 @@
+# jay-muse-skills — Muse 雲端自訂 SKILL 包
+
+這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描。
+
+## 按怎裝
+
+1. 共 `skills/` 下跤逐領資料夾規領複製去你的 `custom-skills 資料夾/`，逐領資料夾內底愛有 SKILL.md kap skill.yaml。
+2. 用 `muse.skill_search` 驗觸發，例如查「新增一個 SKILL」、「予人擋的頁面用 Scrapling」、「固定流程用 CUAWright」，對應的 skill 愛排頭前。
+3. `skill-promise-audit-ledger.md` 是稽核帳本，記錄逐領的 verdict kap 修過的所在，愛看承諾敢有兌現先讀這領。
+
+## 清單（數量以本清單與 skills/ 實際為準）
+
+SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分資料才決定採納抑回退，閣轉去做。
+
+- skill_creator_advanced：新增、修訂、發布一領 skill
+- skill_author：拆開 skill、組合式 skill、宣告依賴
+- skill_promise_audit：驗 skill 敢有做伊講的代誌
+- skill_security_audit：掃 skill 敢安全、敢有機密外洩
+- skill_evolution：對失敗證據學，六條 decision routes
+- skill_optimizer：有 benchmark kap held-out 資料才決定採納抑回退
+
+網頁 kap 搜尋：
+
+- web_search_strategy：拆搜尋意圖、查詢族、只找官方來源
+- web_access_advanced：讀網址、動態網站、登入後操作、能力層升級
+- grok_x_search_web：用 Grok 網頁版找 X 貼文，閣去 x.com 核對原文
+- scrapling_private_fetch：公開頁面予人擋、403、Cloudflare 時，佇私人電腦用 Scrapling 擷取
+- cuawright_web_task：固定流程做成會當重用的 Playwright 腳本，截圖 kap 動作記錄做證據
+- tweet_media_analysis：看 X 貼文的圖 kap 影片截圖才摘要
+- youtube_transcript：YouTube 字幕 kap 逐字稿，有字幕提字幕、無字幕長片用 Groq whisper-large-v3-turbo、短片核對用 Breeze-ASR-26 辨識
+- reddit_search_web：用私人電腦 Chrome 登入的 Reddit 網頁版搜尋 kap 讀公開貼文
+- last30days_pulse：過去 30 日社群討論，跨來源收集 kap 排名
+
+查核 kap 引用：
+
+- fact_check：逐條查核一篇文章的每一句主張
+- citation_gate：逐條來源登記、引用、註腳
+- report_quality_gate：報告寄出去進前檢查每一條連結
+- academic_verify：學術主張追到出版、方法、原始資料、複製研究
+- live_state_check：照摘要行動進前，先去活的來源確認猶開著無
+- cross_modal_eval：幾家 AI 模型獨立評分一領作品
+- research_compendium：深研究寫做永久會當重用的總匯
+- publish_gate：公開前驗證，先家己驗證閣予團隊顧問驗證，P0 擋落來
+
+流程 kap 排程：
+
+- automate_workflow：重複流程做成事件驅動的 skill
+- cronify：規劃、稽核、建議排程工作
+- cron_doctor：排程健檢，資料敢新鮮，干焦讀
+- tool_loop_breaker：仝款錯誤失敗兩擺就停，莫閣重試
+
+程式 kap 文件：
+
+- code_pr：開一領人好審查、好合併的 PR
+- readme_craft：整理 README，快速開始、連結、機密掃描
+
+第二大腦 kap AI 團隊：
+
+- ai_team_consult：重要決策進前問 AI 團隊顧問，Consult 模式兩家獨立、一家審查，Muse 彙整查核
+- llm_wiki_maintain：第二大腦 LLM wiki 維護，Ingest、Query、Lint 照 SCHEMA 走
+
+## 環境前提，愛先確認
+
+- 這包 skill 有幾領是為特定本機環境寫的（本機電腦、已登入的瀏覽器、Desktop Commander Remote 連接器、uv kap Playwright 共用所在）。你的環境若無仝，先改彼幾句才用，莫照抄路徑。
+- scrapling_private_fetch kap cuawright_web_task 愛私人電腦有 Desktop Commander Remote，Scrapling 0.5.3 kap CUAWright 0.2.0 裝佇本機工具資料夾，uv kap Playwright 是共用的，莫重裝、莫徙位。
+- grok_x_search_web 干焦用 Grok 網頁版，毋是 Grok Build CLI。CLI 版愛付費、愛鎖 1.x 版本，莫用彼條路。
+- 逐領 skill 的 description 就是觸發器，寫法是英文一句話講結果 kap 啥物時陣用，含台語文觸發詞，尾仔加 Do not use 排除。新增 skill 時照這款寫法，莫干焦做成筆記，筆記袂穩定觸發。
+
+## 來源 kap 授權
+
+- skill_creator_advanced、skill_evolution、skill_optimizer、web_search_strategy、web_access_advanced 是對 Allan Yiin 的 skills 輕量改寫的，原版 MIT，OpenClaw overlay、WSL CDP bridge、叫 Claude CLI 的腳本攏無搬入，工具對應到 Muse 的 browser.search、browser.open、browser.browse、subagent.spawn。
+- 第一批六領 kap 第二批十二領是對 Garry Tan 的 gskills 輕量改寫的，原版 MIT，本地腳本 kap GBrain 寫法攏無搬入。
+- grok_x_search_web、scrapling_private_fetch、cuawright_web_task 是照本機實測結果家己寫的。
+- 整包授權 MIT，見 `LICENSE`；改寫自 Allan Yiin kap Garry Tan MIT 原版的 skill，彼部分照原作者 MIT 條款。未列出來源的 skill 是自有程序文字，仝款 MIT。

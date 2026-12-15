@@ -1,0 +1,5 @@
+name: "skill_optimizer"
+title: "Skill 優化"
+description: "Use when the user wants to systematically optimize an existing skill with benchmark, rollout, held-out validation, bounded edits, or a SkillOpt style process. Do not use for creating a skill from zero or for a failure review with no scoring data."
+category: "Work and knowledge"
+include_in_prompt: true

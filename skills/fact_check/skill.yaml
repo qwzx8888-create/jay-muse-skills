@@ -1,0 +1,5 @@
+name: "fact_check"
+title: "逐條事實查核"
+description: "Use when the user wants claim-by-claim fact checking of a draft, report, or output before it ships, including phrases like 逐條查核, 這篇敢正確, 檢查每一句主張, or 是不是在胡說. Do not use for checking links alone or for citing sources while researching."
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,5 @@
+name: "last30days_pulse"
+title: "30 日社群脈動"
+description: "Use when the user wants recent community discussions about a topic from the last 30 days gathered and ranked, including phrases like 過去 30 日的社群討論, 這月日大家講啥, 最近一個月的開發者討論, or 跨來源 30 日脈動. Do not use for a single post or for old discussions."
+category: "Work and knowledge"
+include_in_prompt: true

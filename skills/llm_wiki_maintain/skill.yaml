@@ -1,0 +1,5 @@
+name: "llm_wiki_maintain"
+title: "LLM Wiki 維護（第二大腦）"
+description: "Use when the user wants the second-brain LLM wiki maintained: ingest a source into the second brain, query what the second brain says, or run a wiki lint/health check, including phrases like 加進第二大腦, 攝入這個來源, 查第二大腦, 第二大腦健檢, 補 frontmatter, or 補 wikilinks. Do not use for general web search, deep research compendiums, or Taigi production itself."
+category: "Work and knowledge"
+include_in_prompt: true

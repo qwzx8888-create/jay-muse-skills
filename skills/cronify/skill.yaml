@@ -1,0 +1,5 @@
+name: "cronify"
+title: "排程工作規劃"
+description: "Use when the user wants to plan, add, audit, or recommend a scheduled background job, including phrases like 這敢愛做排程, 共這个定期工作放自動, 排程工作稽核, or 這个排程敢跑傷密. Do not use for diagnosing a failed run or for checking data freshness."
+category: "Work and knowledge"
+include_in_prompt: true

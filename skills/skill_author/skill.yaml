@@ -1,0 +1,5 @@
+name: "skill_author"
+title: "組合式 Skill 寫法"
+description: "Use when the user wants to author, split, or factor a skill into composable leaf and parent skills, including phrases like 拆開這個 SKILL, 組合式 skill, 寫一個共用的領域規則 skill, or 補 composes 引用. Do not use for scaffolding a one-off automation or for auditing an existing skill."
+category: "Work and knowledge"
+include_in_prompt: true

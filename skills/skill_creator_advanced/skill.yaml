@@ -1,0 +1,5 @@
+name: "skill_creator_advanced"
+title: "Skill 進階製作"
+description: "Use when the user wants to create, revise, review, evaluate, merge, split, deprecate, package, or improve the trigger rate of a skill, in Traditional Chinese or English, including phrases like 新增一個 SKILL, skill review, 提高 skill 觸發率, or 補 trigger eval. Do not use for a one-off prompt or a single tool schema."
+category: "Work and knowledge"
+include_in_prompt: true

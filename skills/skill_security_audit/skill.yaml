@@ -1,0 +1,5 @@
+name: "skill_security_audit"
+title: "Skill 安全稽核"
+description: "Use when the user wants a security audit of a skill folder before installing or trusting it, including phrases like 檢查這個 skill 安全嗎, 掃描 skill 有無機密外洩, 第三方 skill 敢會當裝, or skill 安全稽核. Do not use for auditing a report or for checking whether a skill works as promised."
+category: "Work and knowledge"
+include_in_prompt: true
