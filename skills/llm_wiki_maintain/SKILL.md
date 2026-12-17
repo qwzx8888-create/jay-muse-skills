@@ -70,3 +70,13 @@
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## SYNC 全掃清單（2026-12-17 定，與 SCHEMA v2.8.8 同口徑）
+
+收到「SYNC 看最新更新」或任何同步／接手／交叉簽任務，**先全掃、再處置**，不得只看傳話提到那領、最新那領，或自己開的那領：
+
+1. **open PR 全列**：`jay-second-brain` 與 `jay-muse-skills` 兩領 repo 的 open PR 全掃（分頁掃到空為止），逐領列編號、標題、作者、head／base、更新時間；0 領也要明寫 0，不得省略。
+2. **review／comment 全查**：逐領查 reviews、issue comments、review comments（含未解決 thread，分頁查完），讀最新結論與未回覆缺口；標題熟、自己開的、draft 都不得跳過。
+3. **逐領處置**：逐領須有一個處置——merge（附簽核結論與證據）／修正後簽（列缺口）／暫不 merge（理由、下一步、負責人）／已被取代關閉（指取代的 PR 與 merge commit）／待作者回覆／待維護者決定。無處置 = SYNC 未完成。
+4. **無漏領確認**：結尾對帳「開掃 N 領 = 處置 N 領」，兩邊編號逐領對；收尾前再重掃一次 open PR，SYNC 期間新開的加入清單處置；對不起來就停下來回報，不得宣稱同步完成。
+5. **留痕**：清單與逐領處置寫入相關 PR 的 review／comment（跨 repo 彙總寫在主 PR），傳話只講「SYNC 看最新更新」，審查內容不經傳話承載；未查的明標未查，未查不等於沒問題。與 SCHEMA、`knowledge_quality_gate` 技能同口徑，改一處須同步三處。
