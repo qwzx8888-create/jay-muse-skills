@@ -68,6 +68,24 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - 新 SKILL 上架進前愛先過 `skill_promise_audit` 佮 `skill_security_audit` 兩道稽核，公開內容閣愛過 `publish_gate`；稽核結果記入 `skill-promise-audit-ledger.md`。
 - 免費 worker／CLI 干焦粗工初篩、萃取、比對，毋替代五家顧問定稿佮 publish_gate 第二關；免費模型禁用中資含基座血統（Decider 已停用）。
 
+## SCHEMA 適用分界（第二大腦 schema 毋硬套技能庫）
+
+第二大腦 `SCHEMA.md`（2026-12-22 為 v2.12.1）是知識條目 schema，技能庫引用時逐項分清：
+
+適用（精神佮邊界直接沿用）：
+- 公開邊界：朋友限定／私人／第三人內容佮未經同意照片毋入公開 repo，公開範圍未核實先擋。
+- 遮名佮去可反推細節：第三人公開時遮名，公開人物以公開身分發言者例外。
+- 來源登記：改寫／引用外部 skill 愛登記來源佮授權（見「來源 kap 授權」），主張愛有出處、毋編造。
+- 誠實標級精神：證據到佗、宣稱到佗，名實相符，未驗證明標未驗證，毋用件數抑是形式通過灌水。
+- 交叉互審、專線討論、PR 留痕、gh 寫入路線等協作程序。
+
+不適用抑是須轉譯（知識條目專屬結構，毋硬套 SKILL）：
+- claim 對帳表、歸屬／事實分列：技能是程序文字，改用 promise 稽核（承諾敢有兌現）佮 security 稽核對帳，毋做 claim 列。
+- L0／L1／L2 條目分級、fact_level F1–F4／FU、publishable 硬門檻：技能上架門檻是 promise＋security 稽核佮 publish_gate，毋套條目分級。
+- wikilink 雙向連結、index 條目清單：技能庫清單是本 README 佮 `skills/` 目錄，交棒引用用 skill 名，毋做 wikilink。
+- 主文／編者思考／附錄三層、留言精華三層：技能文件照 SKILL.md 程序結構寫，毋套條目三層。
+- frontmatter 最小集（sources／reviewed／stale_after 等）：技能用 `skill.yaml`（name／title／description）做觸發佮登記，過時檢查靠稽核帳本佮定期 review。
+
 ## 環境前提，愛先確認
 
 - 這包 skill 有幾領是為特定本機環境寫的（本機電腦、已登入的瀏覽器、Desktop Commander Remote 連接器、uv kap Playwright 共用所在）。你的環境若無仝，先改彼幾句才用，莫照抄路徑。
