@@ -1,5 +1,10 @@
 name: "reddit_search_web"
 title: "Reddit 網頁版搜尋"
 description: "Use when the user wants to search Reddit posts, reactions, or communities through the logged-in web version on the private computer, including phrases like 查 Reddit, Reddit 上面講啥, 找某個 subreddit 的貼文, or 看 r/Taiwanese. Do not use for X, YouTube subtitles, Facebook, or Instagram, and do not use for posting, voting, commenting, or joining communities on Reddit."
-category: "Work and knowledge"
+category: "網頁搜尋"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-13"
+stale_after: "2027-03-13"
+depends_on: []

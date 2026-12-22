@@ -1,5 +1,10 @@
 name: "grok_x_search_web"
 title: "Grok 網頁版 X 搜尋"
 description: "Use when the user wants to search X (Twitter) posts, reactions, or threads through the Grok web version, including phrases like 用 Grok 找 X, 查 X 上面的反應, or 找某個 X 帳號的貼文. Do not use for Reddit, YouTube subtitles, Facebook, or Instagram, and do not use for posting, liking, replying, or following on X."
-category: "Work and knowledge"
+category: "網頁搜尋"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-03-12"
+depends_on: ["web_access_advanced", "web_search_strategy"]

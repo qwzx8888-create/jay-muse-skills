@@ -1,5 +1,10 @@
 name: "cross_modal_eval"
 title: "跨模型評分"
 description: "Use when the user wants models from several AI labs to independently score a substantial piece of work, including phrases like 跨模型評分, 予其他模型評這領作品, 多模型評分, or 敢有達到目標. Do not use for a single fact check or for checking links alone."
-category: "Work and knowledge"
+category: "查證"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-03-12"
+depends_on: ["citation_gate", "fact_check", "report_quality_gate", "skill_evolution", "skill_optimizer"]

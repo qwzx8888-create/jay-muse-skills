@@ -1,5 +1,10 @@
 name: "report_quality_gate"
 title: "報告連結品質門檻"
 description: "Use when the user wants every link in a report, brief, or digest checked before it goes out, including phrases like 檢查報告連結, 這些連結敢會點著, 連結品質檢查, or 寄出去前先檢查連結. Do not use for fact checking claims or for registering citations while researching."
-category: "Work and knowledge"
+category: "品質閘門"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["citation_gate", "fact_check", "skill_evolution"]

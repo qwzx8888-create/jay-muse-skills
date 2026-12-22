@@ -1,5 +1,10 @@
 name: "code_pr"
 title: "開 PR 予人好合併"
 description: "Use when the user wants to open a pull request someone can review and merge with confidence, including phrases like 開一領 PR, 共這个修正提 PR, 提出程式變更, or 寫這个變更予人審查. Do not use for triaging issues outside a PR or for planning a refactor."
-category: "Work and knowledge"
+category: "流程排程"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["cross_modal_eval", "readme_craft", "skill_evolution"]

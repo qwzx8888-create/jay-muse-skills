@@ -1,5 +1,10 @@
 name: "cron_doctor"
 title: "排程工作健檢"
 description: "Use when the user wants a read-only health check of scheduled jobs and the data they keep fresh, including phrases like 排程健檢, 佗一領排程歹去矣, 排程敢有咧跑, or 資料敢新鮮. Do not use for planning a new schedule or for editing a job."
-category: "Work and knowledge"
+category: "流程排程"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["automate_workflow", "cronify", "skill_evolution"]

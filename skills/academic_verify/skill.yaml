@@ -1,5 +1,10 @@
 name: "academic_verify"
 title: "學術主張驗證"
 description: "Use when the user wants a research claim or academic citation traced to its publication, methodology, raw data, and replication, including phrases like 驗證這領學術主張, 檢查這篇研究, 這篇研究敢真正, or 查撤稿紀錄. Do not use for general news fact checks or for fixing links."
-category: "Work and knowledge"
+category: "查證"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["citation_gate", "cross_modal_eval", "fact_check", "research_compendium"]

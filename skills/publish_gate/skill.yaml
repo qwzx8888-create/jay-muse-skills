@@ -1,5 +1,10 @@
 name: "publish_gate"
 title: "公開前驗證門檻"
 description: "Use when content is about to be published to a public repo, website, or external audience and needs pre-publication verification, including phrases like 公開前驗證, 公開前檢查, 推上公開 repo 進前, 予團隊看一擺, or 敢會漏隱私. Includes Muse self-verification first, then AI team consultant verification, and blocks publication on P0 privacy or overclaim issues. Do not use for private drafts not being published, for checking links alone, or for fact checking claims alone."
-category: "Work and knowledge"
+category: "品質閘門"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-15"
+stale_after: "2027-03-15"
+depends_on: ["ai_team_consult", "citation_gate", "fact_check", "llm_wiki_maintain", "report_quality_gate", "skill_promise_audit", "skill_security_audit"]

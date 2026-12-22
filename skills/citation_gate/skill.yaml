@@ -1,5 +1,10 @@
 name: "citation_gate"
 title: "引用登記門檻"
 description: "Use when the user wants every source in a research write-up tracked, cited, and rendered from a registry, including phrases like 引用登記, 每一條來源愛有連結, 追蹤引用, or 註腳每一條來源. Do not use for verifying whether a source says what is claimed or for checking link quality alone."
-category: "Work and knowledge"
+category: "品質閘門"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["fact_check", "report_quality_gate", "skill_evolution"]

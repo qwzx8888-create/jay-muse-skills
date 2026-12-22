@@ -1,5 +1,10 @@
 name: "research_compendium"
 title: "深研究總匯"
 description: "Use when the user wants a topic researched end to end and written as a permanent reusable knowledge asset, including phrases like 深研究寫總匯, 共所有來源攏讀過閣整理, 權威指南, or 歸檔來源閣綜合. Do not use for structured data into a table or for a quick web search."
-category: "Work and knowledge"
+category: "查證"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["academic_verify", "citation_gate", "cross_modal_eval", "fact_check", "report_quality_gate"]

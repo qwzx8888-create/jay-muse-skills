@@ -1,5 +1,10 @@
 name: "web_search_strategy"
 title: "網路搜尋策略"
 description: "Use when the user wants to search the web, split a research intent, restrict a site, or find an official source, including phrases like 幫我查, 改寫搜尋 query, 只找官方來源, or 找 PDF. Do not use for summarizing a file the user already provided."
-category: "Work and knowledge"
+category: "網頁搜尋"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["skill_creator_advanced"]

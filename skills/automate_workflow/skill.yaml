@@ -1,5 +1,10 @@
 name: "automate_workflow"
 title: "重複流程自動化"
 description: "Use when the user wants a repeated workflow turned into a reusable event-driven skill, including phrases like 共這个流程自動化, 共這个流程做成 skill, 替這个流程起一領自動化 skill, or 編譯這个流程. Do not use for auditing an existing schedule or for a one-off task."
-category: "Work and knowledge"
+category: "流程排程"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["cron_doctor", "cronify", "skill_author", "skill_creator_advanced", "skill_promise_audit", "skill_security_audit"]

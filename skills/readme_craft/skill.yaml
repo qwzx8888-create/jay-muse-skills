@@ -1,5 +1,10 @@
 name: "readme_craft"
 title: "README 整理"
 description: "Use when the user wants a repository README linted or overhauled, including phrases like 整理 README, 檢查 README, README 快速開始, or 重寫 README. Do not use for writing a new document that is not a README."
-category: "Work and knowledge"
+category: "文件"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["code_pr", "cross_modal_eval", "report_quality_gate"]

@@ -1,5 +1,10 @@
 name: "live_state_check"
 title: "活狀態檢查"
 description: "Use when the user is about to act on something from a snapshot, digest, summary, or earlier turn, including phrases like 這閣開著無, 敢已經有人處理矣, 先去活的來源確認, or 摘要可能過期矣. Do not use for a plain summary with no ask in it."
-category: "Work and knowledge"
+category: "查證"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["cron_doctor", "fact_check", "report_quality_gate"]

@@ -1,5 +1,10 @@
 name: "skill_promise_audit"
 title: "Skill 承諾稽核"
 description: "Use when the user wants to check whether a skill does what its SKILL.md promises, including phrases like skill 承諾稽核, 這個 skill 真的有做它講的事嗎, skill 文件過期了沒, or 檢查排程用的 skill. Do not use for checking a single report link or for a security scan."
-category: "Work and knowledge"
+category: "品質閘門"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["skill_evolution", "skill_security_audit"]

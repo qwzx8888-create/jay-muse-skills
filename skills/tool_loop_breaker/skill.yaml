@@ -1,5 +1,10 @@
 name: "tool_loop_breaker"
 title: "重試迴圈煞車"
 description: "Use when the same tool call fails the same way twice in a row, including phrases like 仝款錯誤閣來一擺, 莫閣重試仝款的指令, 你一直行仝款的物件, or 為啥物一直失敗. Do not use for a first failure or for a failure with a different error."
-category: "Work and knowledge"
+category: "流程排程"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["cron_doctor", "skill_evolution"]

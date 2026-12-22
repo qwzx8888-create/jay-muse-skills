@@ -1,5 +1,10 @@
 name: "ai_team_consult"
 title: "AI 團隊諮詢"
 description: "Use when an important or hard-to-reverse decision needs the AI team consultants (Claude, ChatGPT, Gemini, Grok, Perplexity, NotebookLM) asked for independent viewpoints before Muse synthesizes, including phrases like 問 AI 團隊, 交叉檢查, 聽聽其他 AI 怎麼說, 你會不會漏掉什麼, or 重要問題先問顧問. Also trigger proactively for architecture, data-format, and long-term project decisions. Do not use for scoring a finished work, single fact checks, or trivial choices."
-category: "Work and knowledge"
+category: "派工顧問"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-13"
+stale_after: "2027-03-13"
+depends_on: ["citation_gate", "cross_modal_eval", "fact_check", "research_compendium"]

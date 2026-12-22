@@ -1,5 +1,10 @@
 name: "cuawright_web_task"
 title: "CUAWright 固定流程網頁任務"
 description: "Use when the user wants a fixed multi-step web workflow automated as a reusable Playwright script with screenshots and an action log through CUAWright on the private computer, including phrases like 固定流程用 CUAWright, 共這个流程做成會當重用的腳本, or 截圖做證據. Do not use for a one-shot page read, for login or payment flows, or for desktop app tasks."
-category: "Work and knowledge"
+category: "網頁自動化"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-03-12"
+depends_on: ["automate_workflow", "citation_gate", "fact_check", "scrapling_private_fetch", "tool_loop_breaker"]

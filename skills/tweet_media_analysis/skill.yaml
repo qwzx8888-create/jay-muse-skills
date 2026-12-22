@@ -1,5 +1,10 @@
 name: "tweet_media_analysis"
 title: "X 貼文媒體分析"
 description: "Use when the user wants the images or video stills attached to an X post looked at before summarising it, including phrases like 這篇貼文的圖內底是啥, 分析這篇貼文, 讀貼文內底的截圖, or 這篇貼文咧回啥. Do not use for a post with no media or for posting on X."
-category: "Work and knowledge"
+category: "網頁搜尋"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["citation_gate", "fact_check", "grok_x_search_web"]

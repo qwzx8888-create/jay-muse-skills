@@ -1,5 +1,10 @@
 name: "scrapling_private_fetch"
 title: "Scrapling 私人電腦擷取"
 description: "Use when a public web page blocks normal fetching with 403, Cloudflare, or bot checks and the user wants it read through Scrapling on the private computer, including phrases like 予人擋的頁面用 Scrapling, Cloudflare 擋落來, or 私人電腦擷取這頁. Do not use for pages that need login, for bulk crawling, or when a normal page read already works fine."
-category: "Work and knowledge"
+category: "網頁自動化"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-03-12"
+depends_on: ["citation_gate", "cuawright_web_task", "fact_check", "tool_loop_breaker", "web_access_advanced", "web_search_strategy"]

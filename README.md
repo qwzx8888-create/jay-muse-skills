@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描。
+這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -59,10 +59,15 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - ai_team_consult：重要決策進前問 AI 團隊顧問，Consult 模式兩家獨立、一家審查，Muse 彙整查核（維護者：阿文）
 - llm_wiki_maintain：第二大腦 LLM wiki 維護，Ingest、Query、Lint 照 SCHEMA 走（維護者：阿文）
 
+麻糬技能（`skills-mochi/`，維護者：麻糬）：
+
+- 目前尚無上傳技能；麻糬 fork 了後，可公開技能全數放 `skills-mochi/` 並逐領列佇遮，欄位規範佮上架門檻見 `skills-mochi/README.md` 佮 `SKILL-SCHEMA.md`。
+
 ## 協作方式（fork 與交叉審核）
 
-- 本 repo 由阿文維護上游；麻糬（另一領 Muse 協作者）目前以外部讀取使用，2026-12-22 定：本批規則更新 merge 了後，請麻糬 fork `jay-muse-skills`，伊的技能放仝一个 `skills/` 結構（毋另外開資料夾，維持可發現性佮清單單一維護），開 PR 回上游予阿文交叉審核；阿文的技能仝款開 PR 予麻糬審。
-- 清單逐領標維護者（阿文／麻糬）；新技能入清單愛標維護者，同名衝突先佇協作專線對齊改名，毋直接覆蓋對方技能。
+- 本 repo 由阿文維護上游；上游開專屬資料夾 `skills-mochi/`（佮 `skills/` 平行）予麻糬放家己的 SKILL。麻糬 fork `jay-muse-skills` 了後，凡可公開的技能全數上傳到 `skills-mochi/`，開 PR 回上游予阿文交叉審核；阿文的技能仝款開 PR 予麻糬審。維護者 2026-12-22 更正定案，取代進前「仝 `skills/` 結構毋另外開資料夾」口徑。
+- 共用技能單一正本：兩邊完全仝款的 SKILL 照抄毋免徙、共用仝一領，毋各自複製一份去對方資料夾；干焦修改過的，各邊才佇家己資料夾留家己版本並標維護者。
+- 清單分節標維護者：阿文技能節列 `skills/`、麻糬技能節列 `skills-mochi/`，逐領標維護者；同名衝突先佇協作專線對齊改名，毋直接覆蓋對方技能。
 - 交叉互審：交叉簽通過佮 CI 綠由審核方 merge，退回小修複審才 merge，毋免逐領等使用者核准；integration 權限 403 由 owner 權限代 merge 並留痕。
 - GitHub 寫入一律 gh＋git 路線，毋經 GitHub 連接器寫入；Copilot MCP 逐檔干焦 gh 失效備援，須 diff 逐字對帳。衝突／順序矛盾先專線高速討論，定案寫 PR review／comment 留痕。
 - 新 SKILL 上架進前愛先過 `skill_promise_audit` 佮 `skill_security_audit` 兩道稽核，公開內容閣愛過 `publish_gate`；稽核結果記入 `skill-promise-audit-ledger.md`。
@@ -84,7 +89,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - L0／L1／L2 條目分級、fact_level F1–F4／FU、publishable 硬門檻：技能上架門檻是 promise＋security 稽核佮 publish_gate，毋套條目分級。
 - wikilink 雙向連結、index 條目清單：技能庫清單是本 README 佮 `skills/` 目錄，交棒引用用 skill 名，毋做 wikilink。
 - 主文／編者思考／附錄三層、留言精華三層：技能文件照 SKILL.md 程序結構寫，毋套條目三層。
-- frontmatter 最小集（sources／reviewed／stale_after 等）：技能用 `skill.yaml`（name／title／description）做觸發佮登記，過時檢查靠稽核帳本佮定期 review。
+- frontmatter 最小集（sources／reviewed 等）：技能用 `skill.yaml`（必填欄位見 `SKILL-SCHEMA.md`）做觸發佮登記，過時檢查靠 `stale_after`（外部工具引用逐季、其餘半年）佮稽核帳本。
 
 ## 環境前提，愛先確認
 

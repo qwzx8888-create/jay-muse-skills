@@ -1,5 +1,10 @@
 name: "web_access_advanced"
 title: "進階網路存取"
 description: "Use when the user wants to search for the latest information, read a web URL, handle a dynamic site, operate a website after login, extract media content, or research several web targets at once, including phrases like 幫我查最新進展, 讀這個網址, 去網站上幫我操作, or 同時研究這幾個官網. Do not use for summarizing an uploaded or local PDF."
-category: "Work and knowledge"
+category: "網頁搜尋"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["skill_creator_advanced", "web_search_strategy"]

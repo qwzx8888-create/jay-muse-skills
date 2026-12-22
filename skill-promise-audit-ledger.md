@@ -159,3 +159,11 @@
 ## 2026-12-22 規則全面 review（31 領）
 
 逐領對照現行定版規則（交叉互審自動 merge、gh 寫入路線、協作專線高速討論、SCHEMA v2.12.0（index／CHANGELOG v2.12.1）、SYNC 全掃含 open Issue 佮已 merge／close 新留言、免費 worker scope、禁用中資免費模型含基座血統、Decider 停用、候選池／每日額度口徑）review 全部 31 領。歷史稽核條目內底的 SCHEMA v1.5.0 是當時依據，保留原文毋改；現行依據以 SCHEMA 現行版（版號查第二大腦 index 頁首）為準。本批修正：code_pr 合併口徑改交叉互審佮 gh 路線、llm_wiki_maintain SCHEMA 依據佮 SYNC 全掃更新（knowledge_quality_gate 猶未上架已標明）、ai_team_consult description 補 NotebookLM 佮雲端優先口徑、cross_modal_eval 雲端優先、publish_gate 放行後 gh 佮交叉互審、README 維護者標示佮 fork 協作方式。其餘領未見佮定版規則相左，毋為改而改。
+
+## 2026-12-22 補記：第一批 12 領 security verdict 補掃描
+
+第一批 12 領（skill_creator_advanced、skill_evolution、skill_optimizer、web_search_strategy、web_access_advanced、grok_x_search_web、skill_author、skill_promise_audit、skill_security_audit、fact_check、citation_gate、report_quality_gate）2026-12-12 稽核僅記 promise verdict，帳本缺 security 明文，README「全庫經安全掃描」宣稱證據不足。今補跑靜態掃描（機密值樣式 ghp_/sk-/AKIA/PEM 私鑰/Bearer 長 token、遠端執行管線與雲端 metadata 端點、零寬與雙向隱藏字元），12 領 SKILL.md kap skill.yaml 全清，無機密值、無遠端執行、無隱藏字元。security verdict 補齊，README 宣稱與帳本證據一致。靜態掃描限制同前：無揣著問題無代表絕對安全。
+
+## 2026-12-22 規範採用：SKILL-SCHEMA.md 定版
+
+麻糬 10 題逐題回覆、兩邊無分歧，定案：必填欄位全必填、category 九類、S0／S1／S2 分級、補 security verdict（見上）、輕量 CI 設計待佈建（workflow scope 未開通，佈建前人工 review 代行）、stale 外部工具引用逐季其餘半年、fork 同 skills/ 結構、未上架技能照維護者定案逐領處理、規範檔名 SKILL-SCHEMA.md、description 上限 600 字元。31 領 skill.yaml 補 maintainer（阿文）／version（1.0.0 起始登記）／verified_at（依本帳本逐領稽核日）／stale_after／depends_on（交棒清單），category 改九類。

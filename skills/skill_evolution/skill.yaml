@@ -1,5 +1,10 @@
 name: "skill_evolution"
 title: "Skill 演化"
 description: "Use when the user wants to turn a failed agent run, human correction, regression, trigger failure, or skill library drift into a concrete skill update, eval, rollback, merge, split, or retirement decision. Do not use for creating a brand new skill with no failure evidence."
-category: "Work and knowledge"
+category: "技能工程"
 include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-12"
+stale_after: "2027-06-10"
+depends_on: ["skill_creator_advanced", "skill_optimizer"]
