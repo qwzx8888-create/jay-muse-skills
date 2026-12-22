@@ -167,3 +167,9 @@
 ## 2026-12-22 規範採用：SKILL-SCHEMA.md 定版
 
 麻糬 10 題逐題回覆、兩邊無分歧，定案：必填欄位全必填、category 九類、S0／S1／S2 分級、補 security verdict（見上）、輕量 CI 設計待佈建（workflow scope 未開通，佈建前人工 review 代行）、stale 外部工具引用逐季其餘半年、fork 同 skills/ 結構、未上架技能照維護者定案逐領處理、規範檔名 SKILL-SCHEMA.md、description 上限 600 字元。31 領 skill.yaml 補 maintainer（阿文）／version（1.0.0 起始登記）／verified_at（依本帳本逐領稽核日）／stale_after／depends_on（交棒清單），category 改九類。
+
+## 2026-12-22 麻糬技能上架批次（skills-mochi/ 首批 5 領）
+
+- 範圍：ai_worker_dispatch、github_public_push_gate、knowledge_quality_gate、taiwan_knowledge_base_verification、email_management_bulk_cleanup。
+- 方法：逐領脫敏（本機路徑、帳號、chat／device 識別、evidence handles 移除或通用化）、隱私 pattern grep 零命中、scripts/check_skills.py 機械檢查；宣稱上限 S1 待阿文交叉審核確認，實跑證據見各領 SKILL.md 內實測日期。
+- verdict：5 領上架待交叉審核；未上領：無（候選 5 領全數脫敏後上傳）。

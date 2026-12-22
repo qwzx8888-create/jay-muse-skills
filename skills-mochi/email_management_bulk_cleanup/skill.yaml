@@ -1,0 +1,10 @@
+name: "email_management_bulk_cleanup"
+title: "Bulk Mailbox Cleanup"
+description: "Use when organizing a large accumulated inbox into user-approved categories in phases, including phrases like 整理信箱, 信箱太多, 批次搬信, or bulk mailbox cleanup; inventories by sender first, moves one category at a time, never deletes, and recounts after each phase. Do not use for sending or drafting a single email, or for deleting mail."
+category: "流程排程"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-22"
+stale_after: "2027-03-22"
+depends_on: []
