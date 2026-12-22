@@ -1,0 +1,9 @@
+# CHANGELOG
+
+版號規則：加新主題升 minor、只修錯字升 patch、大改結構升 major。打 tag 加寫 Release 才算一個版本。
+
+## v1.0.0 — 2026-12-22
+
+- 技能庫規則全面 review 一次更新（PR #3）：code_pr 合併口徑改交叉互審、llm_wiki_maintain 同步現行 SCHEMA 與 SYNC 全掃、ai_team_consult／cross_modal_eval／publish_gate 同步雲端五家與 worker scope，README 標維護者並新增協作方式與 SCHEMA 適用分界。
+- 技能庫專屬規範定版（PR #4）：新增 SKILL-SCHEMA.md（必填欄位、category 九類、S0／S1／S2 分級、description 上限 600 字元、stale 逐季／半年、skills-mochi/ 專屬資料夾、共用技能單一正本），31 領 skill.yaml 欄位補齊，第一批 12 領 security verdict 補跑全清。
+- 倉庫設定照 GitHub 協作指導手冊補齊：protect-main ruleset（要求 PR 與交叉審核 approve、禁止 force push／刪除）、Secret scanning／Push protection／Dependabot alerts 與 security updates、Actions 權限最小化。輕量 CI 設計已入規範，workflow 佈建待私人瀏覽器，佈建前不宣稱已有 CI 把關。
