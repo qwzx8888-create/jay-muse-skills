@@ -56,7 +56,7 @@
 ## 7. stale 檢查與 CI 設計
 
 - 引用外部工具／版本／登入態者 `stale_after` 為 `verified_at` 後一季（90 天）；其餘為半年（180 天）。到期或工具改版時重跑 promise 稽核相關項並更新 `verified_at`／`stale_after`；到期未重驗者於 README 標示待重驗，不自動移除。
-- 輕量 CI 設計（待佈建）：機械檢查 skill.yaml 必填欄位齊全、name＝資料夾、category 在九類內、description 雙段格式且 ≤600 字元、depends_on 指向存在、README 清單與 skills/、skills-mochi/ 對帳、隱私 pattern grep。CI workflow 檔（`.github/workflows/`）佈建需 workflow scope，現行 gh 憑證無此 scope，待維護者核准加 scope 或以私人瀏覽器佈建後啟用；佈建前以人工 review 與帳本稽核代行，不宣稱已有 CI 把關。
+- 輕量 CI（已佈建，2026-12-22）：workflow `.github/workflows/skill-ci.yml` 於 PR 與 main push 時觸發，執行 `scripts/check_skills.py` 機械檢查 skill.yaml 必填欄位齊全、name＝資料夾、category 在九類內、description 雙段格式且 ≤600 字元、depends_on 指向存在、README 清單與 skills/、skills-mochi/ 對帳、隱私 pattern grep。protect-main ruleset 已將 `check` 列為 required status check，未通過不得 merge。歷史註記：佈建前以人工 review 與帳本稽核代行；workflow 檔佈建需 workflow scope，現行 gh 憑證無此 scope，經維護者核准以私人瀏覽器佈建（PR #7）。
 
 ## 8. 與第二大腦 SCHEMA 引用分界
 
