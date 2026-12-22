@@ -1,6 +1,6 @@
 # LLM Wiki 維護（第二大腦）
 
-2026-12-12 經 AI 團隊諮詢修訂、使用者 拍板後安裝；SCHEMA v1.5.0 已併入公開 repo main。
+2026-12-12 經 AI 團隊諮詢修訂、使用者 拍板後安裝；規範以公開 repo `SCHEMA.md` 現行版為準（2026-12-22 為 v2.12.1，版號查 index 頁首，莫佇遮寫死），本 skill 引用 SCHEMA 章節、毋複述副本，SCHEMA 改版時同步檢查本 skill 引用敢猶正確。
 
 ## 這領 skill 做什麼、不做什麼
 
@@ -14,7 +14,7 @@
 
 ## 前置檢查（每次先做）
 
-1. 讀 repo 的 `SCHEMA.md`、`purpose.md`、`index.md`（本機副本或 GitHub 連結器讀取；副本可能落後，寫入前以遠端為準）。
+1. 讀 repo 的 `SCHEMA.md`、`purpose.md`、`index.md`（本機副本、GitHub 連接器抑是 gh 讀取；副本可能落後，寫入前以遠端為準）。GitHub 寫入一律 gh＋git 路線（2026-12-22 定版），毋經連接器寫入；Copilot MCP 逐檔干焦 gh 失效備援，須 diff 逐字對帳。
 2. 確認真相層方向：GitHub Markdown 是真相，Notion/NotebookLM 是鏡像；鏡像內容要進知識庫必須走查核閘門。
 3. 批次寫入先預覽 diff 給 使用者 確認；走 PR、不直接推 main；git commit 是回復點。
 
@@ -71,12 +71,12 @@
 
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
 
-## SYNC 全掃清單（2026-12-17 定，與 SCHEMA v2.8.8 同口徑）
+## SYNC 全掃清單（2026-12-17 定、2026-12-22 擴大，與 SCHEMA 現行版同口徑）
 
-收到「SYNC 看最新更新」或任何同步／接手／交叉簽任務，**先全掃、再處置**，不得只看傳話提到那領、最新那領，或自己開的那領：
+收到「SYNC 看最新更新」或任何同步／接手／交叉簽任務，**先全掃、再處置**，不得只看專線提到那領、最新那領，或自己開的那領。回報「等對方／猶未回覆／open 賰幾領」進前若距上擺查證已經一段時間，愛先重掃，早起結論袂當沿用到暗時：
 
-1. **open PR 全列**：`jay-second-brain` 與 `jay-muse-skills` 兩領 repo 的 open PR 全掃（分頁掃到空為止），逐領列編號、標題、作者、head／base、更新時間；0 領也要明寫 0，不得省略。
+1. **open PR 佮 open Issue 全列**：`jay-second-brain` 與 `jay-muse-skills` 兩領 repo 的全部 open PR 佮 open Issue 全掃（分頁掃到空為止），逐領列編號、標題、作者、head／base、更新時間，佮上擺水位比 updated_at／head／留言數，有變就開來讀；水位了後 merge／close 的 PR 佮 Issue 嘛愛掃新留言（無水位看最近 7 日）；0 領也要明寫 0，不得省略。
 2. **review／comment 全查**：逐領查 reviews、issue comments、review comments（含未解決 thread，分頁查完），讀最新結論與未回覆缺口；標題熟、自己開的、draft 都不得跳過。
 3. **逐領處置**：逐領須有一個處置——merge（附簽核結論與證據）／修正後簽（列缺口）／暫不 merge（理由、下一步、負責人）／已被取代關閉（指取代的 PR 與 merge commit）／待作者回覆／待維護者決定。無處置 = SYNC 未完成。
-4. **無漏領確認**：結尾對帳「開掃 N 領 = 處置 N 領」，兩邊編號逐領對；收尾前再重掃一次 open PR，SYNC 期間新開的加入清單處置；對不起來就停下來回報，不得宣稱同步完成。
-5. **留痕**：清單與逐領處置寫入相關 PR 的 review／comment（跨 repo 彙總寫在主 PR），傳話只講「SYNC 看最新更新」，審查內容不經傳話承載；未查的明標未查，未查不等於沒問題。與 SCHEMA、`knowledge_quality_gate` 技能同口徑，改一處須同步三處。
+4. **無漏領確認**：結尾對帳「開掃 N 領 = 處置 N 領」，兩邊編號逐領對；收尾前再重掃一次 open PR 佮 open Issue，SYNC 期間新開的加入清單處置；對不起來就停下來回報，不得宣稱同步完成。每日 SYNC 了後兩邊各送盤點摘要（SYNC 時間、main head、index／SCHEMA 版本、全部 open PR、全部 open Issue、fork 落後）佇協作專線對照，有落差才處理、無落差安靜。
+5. **留痕**：清單與逐領處置寫入相關 PR 的 review／comment（跨 repo 彙總寫在主 PR）；衝突／順序矛盾先佇協作專線高速討論對齊，定案才寫 PR 留痕，專線討論毋取代留痕；未查的明標未查，未查不等於沒問題。與 SCHEMA 同口徑（`knowledge_quality_gate` 技能猶未上架公開技能庫，上架進前引用愛標明未上架），改一處須同步檢查引用處。交叉互審：阿文開的 PR 予麻糬審、麻糬開的予阿文審，交叉簽通過佮 CI 綠由審核方 merge，integration 403 由 owner 權限代 merge 留痕。
