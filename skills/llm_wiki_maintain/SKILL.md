@@ -1,6 +1,6 @@
 # LLM Wiki 維護（第二大腦）
 
-2026-12-12 經 AI 團隊諮詢修訂、使用者 拍板後安裝；規範以公開 repo `SCHEMA.md` 現行版為準（2026-12-22 為 v2.12.1，版號查 index 頁首，莫佇遮寫死），本 skill 引用 SCHEMA 章節、毋複述副本，SCHEMA 改版時同步檢查本 skill 引用敢猶正確。
+2026-12-12 經 AI 團隊諮詢修訂、使用者 拍板後安裝；規範以公開 repo `SCHEMA.md` 現行版為準（SCHEMA 本身 2026-12-22 為 v2.12.0，index／CHANGELOG 為 v2.12.1；版號查 index 頁首，莫佇遮寫死），本 skill 引用 SCHEMA 章節、毋複述副本，SCHEMA 改版時同步檢查本 skill 引用敢猶正確。
 
 ## 這領 skill 做什麼、不做什麼
 
