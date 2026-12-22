@@ -158,4 +158,4 @@
 
 ## 2026-12-22 規則全面 review（31 領）
 
-逐領對照現行定版規則（交叉互審自動 merge、gh 寫入路線、協作專線高速討論、SCHEMA v2.12.1、SYNC 全掃含 open Issue 佮已 merge／close 新留言、免費 worker scope、禁用中資免費模型含基座血統、Decider 停用、候選池／每日額度口徑）review 全部 31 領。歷史稽核條目內底的 SCHEMA v1.5.0 是當時依據，保留原文毋改；現行依據以 SCHEMA 現行版（版號查第二大腦 index 頁首）為準。本批修正：code_pr 合併口徑改交叉互審佮 gh 路線、llm_wiki_maintain SCHEMA 依據佮 SYNC 全掃更新（knowledge_quality_gate 猶未上架已標明）、ai_team_consult description 補 NotebookLM 佮雲端優先口徑、cross_modal_eval 雲端優先、publish_gate 放行後 gh 佮交叉互審、README 維護者標示佮 fork 協作方式。其餘領未見佮定版規則相左，毋為改而改。
+逐領對照現行定版規則（交叉互審自動 merge、gh 寫入路線、協作專線高速討論、SCHEMA v2.12.0（index／CHANGELOG v2.12.1）、SYNC 全掃含 open Issue 佮已 merge／close 新留言、免費 worker scope、禁用中資免費模型含基座血統、Decider 停用、候選池／每日額度口徑）review 全部 31 領。歷史稽核條目內底的 SCHEMA v1.5.0 是當時依據，保留原文毋改；現行依據以 SCHEMA 現行版（版號查第二大腦 index 頁首）為準。本批修正：code_pr 合併口徑改交叉互審佮 gh 路線、llm_wiki_maintain SCHEMA 依據佮 SYNC 全掃更新（knowledge_quality_gate 猶未上架已標明）、ai_team_consult description 補 NotebookLM 佮雲端優先口徑、cross_modal_eval 雲端優先、publish_gate 放行後 gh 佮交叉互審、README 維護者標示佮 fork 協作方式。其餘領未見佮定版規則相左，毋為改而改。
