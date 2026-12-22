@@ -29,7 +29,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - tweet_media_analysis：看 X 貼文的圖 kap 影片截圖才摘要（維護者：阿文）
 - youtube_transcript：YouTube 字幕 kap 逐字稿，有字幕提字幕、無字幕長片用 Groq whisper-large-v3-turbo、短片核對用 Breeze-ASR-26 辨識（維護者：阿文）
 - reddit_search_web：用私人電腦 Chrome 登入的 Reddit 網頁版搜尋 kap 讀公開貼文（維護者：阿文）
-- last30days_pulse：過去 30 日社群討論，跨來源收集 kap 排名
+- last30days_pulse：過去 30 日社群討論，跨來源收集 kap 排名（維護者：阿文）
 
 查核 kap 引用：
 
@@ -70,7 +70,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 
 ## SCHEMA 適用分界（第二大腦 schema 毋硬套技能庫）
 
-第二大腦 `SCHEMA.md`（2026-12-22 為 v2.12.1）是知識條目 schema，技能庫引用時逐項分清：
+第二大腦 `SCHEMA.md`（SCHEMA 本身 2026-12-22 為 v2.12.0；index／CHANGELOG 為 v2.12.1）是知識條目 schema，技能庫引用時逐項分清：
 
 適用（精神佮邊界直接沿用）：
 - 公開邊界：朋友限定／私人／第三人內容佮未經同意照片毋入公開 repo，公開範圍未核實先擋。
