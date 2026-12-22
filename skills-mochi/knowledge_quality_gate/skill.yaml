@@ -1,0 +1,10 @@
+name: "knowledge_quality_gate"
+title: "知識品質閘門（麻糬版）"
+description: "Use when a knowledge note is to be promoted, published, indexed, marked active or publishable, or a batch sent for review, including phrases like 知識品質閘門, 這篇敢有達標, publishable, or 推前自驗; checks grading, depth, traceability, and hard gates against the just-synced schema. Do not use for the full public-push flow (github_public_push_gate), privacy gates alone (publish_gate), or single claim checks (fact_check)."
+category: "品質閘門"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-22"
+stale_after: "2027-03-22"
+depends_on: ["github_public_push_gate", "publish_gate", "fact_check", "citation_gate", "report_quality_gate", "llm_wiki_maintain"]

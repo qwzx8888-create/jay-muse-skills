@@ -1,0 +1,10 @@
+name: "ai_worker_dispatch"
+title: "AI worker 派工規則"
+description: "Use when dispatching any AI consultant, worker, or CLI for checking, rough extraction, summaries, translation drafts, or code review, including phrases like 派工, 問五家, AI 團隊, 免費 API, or 額度排隊; decides channel, material, quota queue, and raw-answer storage. Do not use for Taiwan-history finalization (taiwan_knowledge_base_verification), public-push gating (github_public_push_gate), or publish safety review (publish_gate)."
+category: "派工顧問"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-22"
+stale_after: "2027-03-22"
+depends_on: ["taiwan_knowledge_base_verification", "github_public_push_gate", "publish_gate"]

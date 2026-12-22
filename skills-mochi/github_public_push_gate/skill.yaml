@@ -1,0 +1,10 @@
+name: "github_public_push_gate"
+title: "GitHub 推公開完整檢查門"
+description: "Use when content is about to be pushed to a public GitHub repo, a public batch staged, or a PR opened or corrected, including phrases like 推公開, 公開批次, 開 PR, 批次送審, or 這批好了推上去; runs sync, lint, fact spot-check, publish gates, and read-back before pushing. Do not use for private repo pushes, link checking alone (report_quality_gate), claim checking alone (fact_check), or ordinary code PRs (code_pr)."
+category: "品質閘門"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-22"
+stale_after: "2027-03-22"
+depends_on: ["publish_gate", "fact_check", "report_quality_gate", "knowledge_quality_gate"]

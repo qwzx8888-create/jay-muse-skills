@@ -1,0 +1,10 @@
+name: "taiwan_knowledge_base_verification"
+title: "Taiwan Knowledge Base Verification"
+description: "Use when building a Taiwan-centric knowledge base topic, including phrases like 台灣知識庫, 五家查核, 問五家, or 台灣歷史文化定稿; asks Claude, ChatGPT, Gemini, Grok, and Perplexity the same questions with sources, resolves contradictions in originals, archives finals, and publishes in complete batches. Do not use for a single fact check (fact_check), general research compendiums (research_compendium), or dispatch channel choice alone (ai_worker_dispatch)."
+category: "查證"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-22"
+stale_after: "2027-03-22"
+depends_on: ["github_public_push_gate", "ai_team_consult", "ai_worker_dispatch"]
