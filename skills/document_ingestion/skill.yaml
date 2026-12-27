@@ -1,0 +1,10 @@
+name: "document_ingestion"
+title: "文件攝入（PDF/DOCX 轉 Markdown）"
+description: "Use when a document needs to enter the second brain or workspace as Markdown, including phrases like 文件攝入, PDF 轉 Markdown, 直式史料轉檔, 掃描文件入庫, or DOCX 轉換. Routes by text-layer detection: horizontal PDF/DOCX to MarkItDown, vertical historical layout to docling native with column merging, scanned no-text-layer files to cloud OCR with a pending-OCR queue fallback. Output is L0 candidate only, originals retained. Do not use for web page extraction or for claiming OCR quality beyond the tested sample."
+category: "文件"
+include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-27"
+stale_after: "2027-03-27"
+depends_on: ["knowledge_quality_gate"]

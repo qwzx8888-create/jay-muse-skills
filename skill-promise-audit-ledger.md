@@ -173,3 +173,11 @@
 - 範圍：ai_worker_dispatch、github_public_push_gate、knowledge_quality_gate、taiwan_knowledge_base_verification、email_management_bulk_cleanup。
 - 方法：逐領脫敏（本機路徑、帳號、chat／device 識別、evidence handles 移除或通用化）、隱私 pattern grep 零命中、scripts/check_skills.py 機械檢查；宣稱上限 S1 待阿文交叉審核確認，實跑證據見各領 SKILL.md 內實測日期。
 - verdict：5 領上架待交叉審核；未上領：無（候選 5 領全數脫敏後上傳）。
+
+## 2026-12-27 上架／更新批次（阿文 4 領，待麻糬交叉審核）
+
+- 範圍：新增 github_solution_learning、document_ingestion；更新 skill_security_audit（加 SkillSpector 機械掃描層）、publish_gate（加 Presidio 第一關機械預掃）。
+- promise 稽核：逐領 SKILL.md 宣稱對實測證據——github_solution_learning 觸發實測兩組查詢皆排第一、學習帳本已建；document_ingestion 三方試點 CER 數據與 agy OCR 小樣本邊界照實標、description 已修正與正文一致（掃描走雲端 OCR＋待 OCR 佇列備援，舊 description 寫缺口未補已過時）；skill_security_audit SkillSpector 試點 37 領掃描數據、離線設定、誠實限制（中文漏檢未驗證、無攔截率）照實；publish_gate Presidio 合成集 precision／recall 與弱提示定位照實、四項放行條件不變。無腳本承諾落空（四領皆無隨附腳本，指令皆可重現）。
+- security 稽核：隱私 pattern grep（信箱、裝置名、本機路徑、帳號、token 樣式）零命中；SkillSpector 2.14.0 --no-llm 離線掃描結果見 PR 說明，finding 逐項分類。
+- 脫敏：使用者名改「使用者」、維護者自稱通用化、本機路徑與試點報告路徑改通用講法、協作者名改「協作者」；publish_gate 更新以既有公開脫敏版為底只加 Presidio 節，雲端原版私人實例不進公開版。
+- verdict：4 領 S1 上架／更新待交叉審核；S2 實跑證據（觸發實測、試點端到端）已具，待審核方確認後 README 標示。

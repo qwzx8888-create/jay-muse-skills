@@ -2,6 +2,10 @@
 
 版號規則：加新主題升 minor、只修錯字升 patch、大改結構升 major。打 tag 加寫 Release 才算一個版本。
 
+## 未發布（待交叉審核 merge 後打 tag）
+
+- 新增 github_solution_learning（GitHub 搜尋解法學習迴圈）、document_ingestion（文件攝入路由）；skill_security_audit 加 SkillSpector 機械掃描層、publish_gate 加 Presidio 機械預掃（皆 2026-12-27 試點後整合）。
+
 ## v1.0.0 — 2026-12-22
 
 - 技能庫規則全面 review 一次更新（PR #3）：code_pr 合併口徑改交叉互審、llm_wiki_maintain 同步現行 SCHEMA 與 SYNC 全掃、ai_team_consult／cross_modal_eval／publish_gate 同步雲端五家與 worker scope，README 標維護者並新增協作方式與 SCHEMA 適用分界。

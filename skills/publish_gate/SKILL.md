@@ -36,6 +36,44 @@
 
 第一關有任一 P0 未過，結論干焦會當寫「擋落來」，袂當用「大致上會當公開」蓋過去。
 
+### 第一關機械預掃：Presidio（2026-12-27 試點後整合，維護者拍板）
+
+隱私 scrub（上列第 1 項）之前先跑 Presidio 機械預掃，作為第一關證據的一部分。試點報告存本機（未隨技能公開）；自訂 recognizer 實作要點見下組態。
+
+**定位（不可逾越）**
+
+- 結構化識別碼（身分證、統編、手機／市話、信用卡、email）由機械預掃擋下：命中即 P0 候選，必須人工處置後才算清。
+- 中文姓名／地址僅為人工複查的弱提示：命中人工掃過即可，未命中不代表沒有。
+- 掃描通過**不改變四項放行條件**（第一關 P0 全清、第二關顧問彙整查核、修訂稿 grep 無命中、使用者核准），也取代不了 grep 與人工／顧問複查。組合暴露（路徑＋帳號＋裝置）不在其能力範圍。
+
+**證據數字（2026-12-27 合成集實測）**
+
+65 例合成集、54 個實體，閘門組態總 precision 0.610、recall 0.870；結構化類型（TW_ID／TW_UBN／PHONE_NUMBER／CREDIT_CARD）precision 與 recall 皆 1.0，checksum 錯誤例零誤報；PERSON recall 0.5、precision 0.2，LOCATION recall 0.714、precision 0.263——一半中文姓名掃不到，這是定位為弱提示的依據。預設 recognizer 對台灣身分證／統編 recall 0 且會誤報成美國證件類型，自訂 recognizer 是必要條件，不可只跑預設。
+
+**組態（照此跑，不可退讓）**
+
+1. **雙語引擎**：`zh_core_web_sm` 與 `en_core_web_sm` 各跑一次、合併去重（同類型被包含的短預測丟棄）。單語必缺一角：en 模型中文姓名／地址 recall 0，zh 模型信用卡 recall 0。
+2. **自訂台灣 recognizer**（雙語各註冊一份，實作要點見本節）：
+   - TW_ID：regex `[A-Z][12]\d{8}`＋身分證 checksum 驗證（validate_result），context 含「身分證／證號／申請人」。
+   - TW_UBN：regex `\d{8}`＋統編 checksum 驗證（含第 7 碼為 7 的特殊規則），context 含「統一編號／統編／發票」。
+   - PHONE_NUMBER：台灣手機 `09xx`／`+886 9xx`、市話 `0[2-8]` 區碼兩條 pattern，context 含「手機／電話／市話／聯絡」。
+3. **實體白名單限制**：只收 PERSON／LOCATION／EMAIL_ADDRESS／PHONE_NUMBER／CREDIT_CARD／TW_ID／TW_UBN；關閉 DATE_TIME／NRP／URL／ORGANIZATION／US_* 等噪音類型（試點中此限制把 FP 由 55 降至 32）。
+4. **史料人物 allowlist**：公開人物以公開身分發言者、史料人名、公開機構名逐字登記（精確字串比對，異體寫法如「蔣渭水先生」需逐一登記）；新增登記要在預掃證據中註明加了什麼、為什麼。allowlist 只抑制 PERSON／LOCATION 誤報，**不得用來放行結構化識別碼**——身分證／統編／電話命中一律人工確認。
+
+**執行原則**
+
+- 本機離線批次執行（函式庫而非網路服務），不把待公開文本送外部服務；venv 約 402 MB、zh 模型載入數秒，適合批次預掃、不適合逐鍵即時。
+- 驗證與回歸測試只用合成資料（虛構號碼以 checksum 演算法生成、標 synthetic），禁用真實私人資料當測試集。
+- 台語文 Hanlo 段落 FP 率高於華文，PERSON／LOCATION 提示在 Hanlo 段落更寬鬆看待，但結構化命中處置不變。
+
+**預掃結果記錄格式（進第一關證據）**
+
+逐份文本記錄：掃描日期、組態版本（presidio／模型版本、recognizer 清單、allowlist 版本）、結構化命中清單（類型、位置、處置結果）、PERSON／LOCATION 提示數與人工掃過結論、allowlist 新增登記、結論（結構化零命中／命中已處置）。記錄只寫類型與位置，不把命中的私人識別碼原文抄進公開證據或 PR。
+
+**退出條件**
+
+正式文本回歸測試若 PERSON／LOCATION 提示量大到人工掃不完（門檻：每千字 FP > 5），先降為只跑結構化 recognizer（不載 spaCy NER）；若結構化 recall 低於 1.0 或 checksum 規則變更，停用預掃、回到純 grep＋人工，並在學習帳本註明。
+
 ## 第二關：團隊顧問驗證（公開前必行，毋通省）
 
 - 用 `ai_team_consult` 的 Consult 模式：Claude 佮 ChatGPT 獨立看定版、互無餵答案，Gemini 審查兩份，Muse 彙整查核。Perplexity 專業搜尋留予需要來源的關鍵主張，Grok 用佇 X／社群脈動有關時。

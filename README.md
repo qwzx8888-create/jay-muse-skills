@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
+這是 2026-12-11 起陸續做好的 33 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -18,6 +18,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - skill_security_audit：掃 skill 敢安全、敢有機密外洩（維護者：阿文）
 - skill_evolution：對失敗證據學，六條 decision routes（維護者：阿文）
 - skill_optimizer：有 benchmark kap held-out 資料才決定採納抑回退（維護者：阿文）
+- github_solution_learning：遇到技能／工作流／方法問題先去 GitHub 搜尋解法，隔離試用、寫學習帳本、用滿五次提議升 skill（維護者：阿文）
 
 網頁 kap 搜尋：
 
@@ -53,6 +54,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 
 - code_pr：開一領人好審查、好合併的 PR（維護者：阿文）
 - readme_craft：整理 README，快速開始、連結、機密掃描（維護者：阿文）
+- document_ingestion：PDF／DOCX 攝入轉 Markdown，橫式 MarkItDown、直式 docling、掃描雲端 OCR，產出干焦 L0 候選（維護者：阿文）
 
 第二大腦 kap AI 團隊：
 

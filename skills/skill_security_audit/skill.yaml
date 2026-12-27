@@ -4,7 +4,7 @@ description: "Use when the user wants a security audit of a skill folder before 
 category: "品質閘門"
 include_in_prompt: true
 maintainer: "阿文"
-version: "1.0.0"
-verified_at: "2026-12-12"
-stale_after: "2027-06-10"
+version: "1.1.0"
+verified_at: "2026-12-27"
+stale_after: "2027-03-27"
 depends_on: ["skill_author", "skill_evolution", "skill_promise_audit"]

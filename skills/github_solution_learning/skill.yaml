@@ -1,0 +1,10 @@
+name: "github_solution_learning"
+title: "GitHub 搜尋解法與越用越好用學習迴圈"
+description: "Use whenever a task hits a skill, workflow, technology, method, or technique problem that is not already solved in memory, existing skills, or the second brain, including phrases like 去 GitHub 找解法, 有沒有現成的 skill, 這個工作流怎麼做, 遇到卡點先查, or 越用越好用. Search GitHub for existing solutions before inventing, evaluate license/activity/security, trial in isolation, record the method in the learning ledger, and propose promotion to a skill after repeated verified use. Do not use for plain factual questions, personal data lookup, or installing external code without audit."
+category: "技能工程"
+include_in_prompt: true
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-27"
+stale_after: "2027-06-25"
+depends_on: ["skill_security_audit", "skill_creator_advanced", "skill_evolution"]
