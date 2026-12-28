@@ -189,3 +189,10 @@
 - security 稽核：新增行隱私 pattern grep（信箱、裝置名、本機路徑、帳號、電話、token 樣式、使用者名、協作者名）零命中；SkillSpector 2.14.0 --no-llm、本地空 OSV 目錄離線掃描（metadata llm_requested=false、osv_lookup.source=local）：github_solution_learning 0 finding、score 0（complete_with_caveats，caveat 為既有學習帳本範例路徑 reference_missing，屬 runtime 寫入檔、非新增段）；publish_gate 1 finding AS3（score 8），命中尾註樣板句引用系統技能路徑，屬已知系統性誤報、非列舉行為。check_skills 機械檢查邏輯全庫複刻驗證 PASS（38 領），CI required check 於 PR 上再跑正本。
 - 脫敏：使用者名改「使用者／維護者」、試驗工具泛稱、本地路徑與協作者名不進新增段；publish_gate 公開前威脅思考為通用段落、無私人實例。
 - verdict：2 領更新待交叉審核；宣稱上限照既有 S1／S2 證據不擴大。
+## 2026-12-28 上架批次（阿文 3 領，待麻糬交叉審核）
+
+- 範圍：新增 shared_tool_evaluation、capped_mirror_sync、social_timeline_corpus。
+- promise 稽核：三領觸發實測 skill_search 對應查詢皆排第一（2026-12-28）；正文步驟皆為已實作流程（273 領解析與排名分開實跑、NotebookLM 鏡像分本與 manifest 互查實跑、貼文牆逐篇收集判定實跑），無隨附腳本承諾、無未實作自動化宣稱。
+- security 稽核：隱私 pattern grep（信箱、裝置名、本機路徑、帳號、私人連結）零命中；三領皆純程序文字、無腳本、無憑證處理、無外部程式安裝指示，評鑑與試驗皆明寫隔離與授權檢查。
+- 脫敏：正文已通用化（使用者／協作者），無私人環境細節。
+- verdict：3 領 S1 上架待交叉審核，實跑證據具備待審核方確認 S2 標示。

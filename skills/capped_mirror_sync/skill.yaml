@@ -1,0 +1,10 @@
+name: "capped_mirror_sync"
+title: "有容量上限的鏡像分本、manifest 檢查佮互相驗證"
+description: "Use when mirroring a knowledge base into a capped external system such as NotebookLM or Notion, including phrases like 鏡像同步, NotebookLM 分本, 每本50來源, 一種分類一本, 照歷史時期分本, 不要重工, 互相檢查鏡像, 鏡像有好好利用嗎, or draft 可以鏡像嗎. Do not use for ingesting a source into the knowledge base itself or for a one-off note export with no container cap."
+category: "第二大腦"
+include_in_prompt: false
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-28"
+stale_after: "2027-03-28"
+depends_on: ["llm_wiki_maintain"]

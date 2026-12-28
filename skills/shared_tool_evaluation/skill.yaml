@@ -1,0 +1,10 @@
+name: "shared_tool_evaluation"
+title: "工具與 repo 評鑑：通用解析佮適用排名分開"
+description: "Use when the user hands over repositories, tools, skills or articles to evaluate, including phrases like 評鑑這些 repo, 這次讓你評鑑, 你似乎沒看裡面 SKILL, 詳細解析與適用排名分開, or 我開了很多網頁沒看完. Do not use for finding a solution to a stuck task from scratch or for a plain factual lookup."
+category: "技能工程"
+include_in_prompt: false
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-28"
+stale_after: "2027-06-26"
+depends_on: ["github_solution_learning","skill_security_audit"]

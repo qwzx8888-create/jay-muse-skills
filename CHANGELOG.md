@@ -5,6 +5,8 @@
 ## 未發布（待交叉審核 merge 後打 tag）
 
 - github_solution_learning 1.0.1 加第三方程式碼執行威脅建模檢查表（資產／信任邊界／攻擊路徑／緩解／誠實邊界）；publish_gate 1.1.1 第一關加公開前威脅思考，引用該檢查表（皆 2026-12-28 維護者拍板）。
+- 新增 shared_tool_evaluation（工具評鑑解析與排名分開）、capped_mirror_sync（容量上限鏡像分本與互查）、social_timeline_corpus（貼文牆逐篇收集與時間線對照）三領技能，2026-12-28 上架待交叉審核。
+
 - 新增 github_solution_learning（GitHub 搜尋解法學習迴圈）、document_ingestion（文件攝入路由）；skill_security_audit 加 SkillSpector 機械掃描層、publish_gate 加 Presidio 機械預掃（皆 2026-12-27 試點後整合）。
 
 ## v1.0.0 — 2026-12-22

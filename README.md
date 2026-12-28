@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 33 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
+這是 2026-12-11 起陸續做好的 36 領 Muse 雲端自訂 SKILL（skills-mochi 另 5 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -19,6 +19,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - skill_evolution：對失敗證據學，六條 decision routes（維護者：阿文）
 - skill_optimizer：有 benchmark kap held-out 資料才決定採納抑回退（維護者：阿文）
 - github_solution_learning：遇到技能／工作流／方法問題先去 GitHub 搜尋解法，隔離試用（第三方程式碼先過威脅建模檢查表）、寫學習帳本、用滿五次提議升 skill（維護者：阿文）
+- shared_tool_evaluation：工具與 repo 評鑑，通用詳細解析與適用排名分兩份、逐領裁決、集合型 repo 逐領看內部 skill（維護者：阿文）
 
 網頁 kap 搜尋：
 
@@ -60,6 +61,8 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 
 - ai_team_consult：重要決策進前問 AI 團隊顧問，Consult 模式兩家獨立、一家審查，Muse 彙整查核（維護者：阿文）
 - llm_wiki_maintain：第二大腦 LLM wiki 維護，Ingest、Query、Lint 照 SCHEMA 走（維護者：阿文）
+- capped_mirror_sync：有容量上限的鏡像分本、manifest 檢查、互相驗證，草稿入鏡與品質等級分開（維護者：阿文）
+- social_timeline_corpus：社群貼文牆逐篇收集判定收錄、時間線對照，捲過不等於讀過、先講與事後詮釋分開（維護者：阿文）
 
 麻糬技能（`skills-mochi/`，維護者：麻糬）：
 

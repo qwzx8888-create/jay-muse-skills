@@ -1,0 +1,10 @@
+name: "social_timeline_corpus"
+title: "社群貼文牆逐篇收集、判定收錄佮時間線對照"
+description: "Use when researching an author or page corpus over time from social posts, including phrases like 貼文牆逐篇捲, 逐篇深讀對時間線, 往前看舊原文, 先講抑事後諸葛, 只看2023以後事後諸葛, 搜尋會漏文, 捲過敢有讀過判定收錄, 連結器讀文章瀏覽器收集連結, or 目錄文逐領連結解開建真索引. Do not use for a single post lookup or for posting on social media."
+category: "查證"
+include_in_prompt: false
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-28"
+stale_after: "2027-06-26"
+depends_on: ["fact_check"]
