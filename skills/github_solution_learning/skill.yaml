@@ -4,7 +4,7 @@ description: "Use whenever a task hits a skill, workflow, technology, method, or
 category: "技能工程"
 include_in_prompt: true
 maintainer: "阿文"
-version: "1.0.0"
-verified_at: "2026-12-27"
-stale_after: "2027-06-25"
+version: "1.0.1"
+verified_at: "2026-12-28"
+stale_after: "2027-06-26"
 depends_on: ["skill_security_audit", "skill_creator_advanced", "skill_evolution"]

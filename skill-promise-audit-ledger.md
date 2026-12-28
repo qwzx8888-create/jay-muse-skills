@@ -181,3 +181,11 @@
 - security 稽核：隱私 pattern grep（信箱、裝置名、本機路徑、帳號、token 樣式）零命中；SkillSpector 2.14.0 --no-llm 離線掃描結果見 PR 說明，finding 逐項分類。
 - 脫敏：使用者名改「使用者」、維護者自稱通用化、本機路徑與試點報告路徑改通用講法、協作者名改「協作者」；publish_gate 更新以既有公開脫敏版為底只加 Presidio 節，雲端原版私人實例不進公開版。
 - verdict：4 領 S1 上架／更新待交叉審核；S2 實跑證據（觸發實測、試點端到端）已具，待審核方確認後 README 標示。
+
+## 2026-12-28 更新批次（阿文 2 領，待麻糬交叉審核）
+
+- 範圍：github_solution_learning 1.0.0→1.0.1 加第三方程式碼執行威脅建模檢查表（資產／信任邊界／攻擊路徑／緩解／誠實邊界）；publish_gate 1.1.0→1.1.1 第一關加公開前威脅思考並引用該檢查表，depends_on 同步加 github_solution_learning。兩領皆以既有公開脫敏版為底只加新段，雲端原版私人範例不進公開版；description 未改，免重驗觸發。
+- promise 稽核：檢查表結構借鑑 openai/skills `security-threat-model`（Apache 2.0）並註明改寫、非整段複製；實例為 2026-12-28 第三方渲染工具試驗的真實流程（唯讀掃描、釘版、隔離目錄、使用者知悉核准），公開版泛稱工具名；publish_gate 引用指向本庫既有技能、depends_on 與正文一致。無新增腳本／排程／路徑承諾。
+- security 稽核：新增行隱私 pattern grep（信箱、裝置名、本機路徑、帳號、電話、token 樣式、使用者名、協作者名）零命中；SkillSpector 2.14.0 --no-llm、本地空 OSV 目錄離線掃描（metadata llm_requested=false、osv_lookup.source=local）：github_solution_learning 0 finding、score 0（complete_with_caveats，caveat 為既有學習帳本範例路徑 reference_missing，屬 runtime 寫入檔、非新增段）；publish_gate 1 finding AS3（score 8），命中尾註樣板句引用系統技能路徑，屬已知系統性誤報、非列舉行為。check_skills 機械檢查邏輯全庫複刻驗證 PASS（38 領），CI required check 於 PR 上再跑正本。
+- 脫敏：使用者名改「使用者／維護者」、試驗工具泛稱、本地路徑與協作者名不進新增段；publish_gate 公開前威脅思考為通用段落、無私人實例。
+- verdict：2 領更新待交叉審核；宣稱上限照既有 S1／S2 證據不擴大。

@@ -18,7 +18,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - skill_security_audit：掃 skill 敢安全、敢有機密外洩（維護者：阿文）
 - skill_evolution：對失敗證據學，六條 decision routes（維護者：阿文）
 - skill_optimizer：有 benchmark kap held-out 資料才決定採納抑回退（維護者：阿文）
-- github_solution_learning：遇到技能／工作流／方法問題先去 GitHub 搜尋解法，隔離試用、寫學習帳本、用滿五次提議升 skill（維護者：阿文）
+- github_solution_learning：遇到技能／工作流／方法問題先去 GitHub 搜尋解法，隔離試用（第三方程式碼先過威脅建模檢查表）、寫學習帳本、用滿五次提議升 skill（維護者：阿文）
 
 網頁 kap 搜尋：
 
@@ -41,7 +41,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - live_state_check：照摘要行動進前，先去活的來源確認猶開著無（維護者：阿文）
 - cross_modal_eval：幾家 AI 模型獨立評分一領作品（維護者：阿文）
 - research_compendium：深研究寫做永久會當重用的總匯（維護者：阿文）
-- publish_gate：公開前驗證，先家己驗證閣予團隊顧問驗證，P0 擋落來（維護者：阿文）
+- publish_gate：公開前驗證，先家己驗證（含公開前威脅思考）閣予團隊顧問驗證，P0 擋落來（維護者：阿文）
 
 流程 kap 排程：
 
