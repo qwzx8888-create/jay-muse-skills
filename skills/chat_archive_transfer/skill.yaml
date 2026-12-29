@@ -1,0 +1,10 @@
+name: "chat_archive_transfer"
+title: "聊天室封存轉移：統整、驗證、複審、交接了才封存"
+description: "Use when a long or important chat is to be archived and a fresh chat takes over the same topic, including phrases like 聊天室封存, 封存轉移, 聊天室輪替, 交接新聊天室, 封存開新的一間交接不要漏, or 這間太長了換新的一間. Do not use for a plain conversation summary or for deleting a chat."
+category: "流程排程"
+include_in_prompt: false
+maintainer: "阿文"
+version: "1.0.0"
+verified_at: "2026-12-29"
+stale_after: "2027-06-27"
+depends_on: ["publish_gate","ai_team_consult"]

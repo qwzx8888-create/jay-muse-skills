@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 36 領 Muse 雲端自訂 SKILL（skills-mochi 另 5 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
+這是 2026-12-11 起陸續做好的 37 領 Muse 雲端自訂 SKILL（skills-mochi 另 5 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -49,6 +49,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - automate_workflow：重複流程做成事件驅動的 skill（維護者：阿文）
 - cronify：規劃、稽核、建議排程工作（維護者：阿文）
 - cron_doctor：排程健檢，資料敢新鮮，干焦讀（維護者：阿文）
+- chat_archive_transfer：聊天室封存轉移十步，統整、來源登記、驗證子代理對帳、三家複審、使用者確認、交接了才封存（維護者：阿文）
 - tool_loop_breaker：仝款錯誤失敗兩擺就停，莫閣重試（維護者：阿文）
 
 程式 kap 文件：
