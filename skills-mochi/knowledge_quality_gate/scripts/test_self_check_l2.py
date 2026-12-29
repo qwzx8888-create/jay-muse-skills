@@ -14,6 +14,7 @@ import self_check_l2
 
 SCHEMA = """# SCHEMA v2.8.1
 品質分級 L0 L1 L2，事實 F1 F2 F3 F4 FU，done 與 publishable 拆狀態。
+形式下限：主文建議 ≥1,500 字才稱 L2 候選，<500 字原則不及格；`sources` ≥2 筆（建議 ≥3 筆且含機構來源）。
 ## 每頁 frontmatter 最小集
 ```yaml
 ---

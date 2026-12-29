@@ -4,6 +4,8 @@
 
 ## 未發布（待交叉審核 merge 後打 tag）
 
+- knowledge_quality_gate（skills-mochi/）validate 形式門檻改現抽 SCHEMA：主文 L2 候選/不及格字數、sources 下限與建議筆數由 `--schema` 解析，抽不到 exit 2 不用寫死值（2026-12-29 修復 promise 落差，使用者核准修復包）。
+
 - github_solution_learning 1.0.1 加第三方程式碼執行威脅建模檢查表（資產／信任邊界／攻擊路徑／緩解／誠實邊界）；publish_gate 1.1.1 第一關加公開前威脅思考，引用該檢查表（皆 2026-12-28 維護者拍板）。
 - 新增 shared_tool_evaluation（工具評鑑解析與排名分開）、capped_mirror_sync（容量上限鏡像分本與互查）、social_timeline_corpus（貼文牆逐篇收集與時間線對照）三領技能，2026-12-28 上架待交叉審核。
 

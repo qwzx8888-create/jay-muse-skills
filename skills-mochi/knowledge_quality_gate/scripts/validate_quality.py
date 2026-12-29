@@ -8,9 +8,10 @@
   validate_quality.py --schema <SCHEMA.md> --repo-root <sync後repo根目錄> <檔案...>
     (--repo-root: wikilink 斷鏈/歧義/自連 FAIL, 單向/alias-only/裸檔名 WARN)
 
-規則不寫死: SCHEMA 版本與品質關鍵詞 (L0/L1/L2, F1-F4/FU, 硬門檻,
-done/publishable) 一律從 --schema 傳入的檔案現抽; 抽不到或未帶
---schema 一律 exit 2 擋下, 不用舊標準放行。
+規則不寫死: SCHEMA 版本、品質關鍵詞 (L0/L1/L2, F1-F4/FU, 硬門檻,
+done/publishable) 與形式門檻 (主文 L2 候選字數/不及格字數/sources
+下限與建議筆數) 一律從 --schema 傳入的檔案現抽; 抽不到或未帶
+--schema 一律 exit 2 擋下, 不用寫死值或舊標準放行。
 推前自驗 L2 (2026-12-17 使用者硬門檻): self_check_l2 七類檢查
 (F2來源數/status-quality一致/FB個人連結/prep佇列用語/independent同機構/
 fact_level最弱主張/claim措辭) 全部 FAIL 擋下, 預設即跑; --self-check-l2
@@ -39,7 +40,24 @@ def parse_schema(path):
     missing = [t for t in required_terms if t not in text]
     if missing:
         return None, f"SCHEMA {version} 缺品質分級關鍵詞 {missing} (可能未 sync 到品質版)"
-    return {"version": version, "path": str(path)}, None
+    # 形式門檻現抽 (2026-12-29 修復: 原寫死 500/1500 字與 sources 2/3 筆,
+    # 與 SKILL.md「現抽 SCHEMA」承諾不符)。錨定 SCHEMA「形式下限」句型:
+    # 主文…建議 ≥1,500 字才稱 L2 候選，<500 字原則不及格；
+    # `sources` ≥2 筆（建議 ≥3 筆…）。任一抽不到 exit 2, 不用寫死值。
+    def _num(s):
+        return int(s.replace(",", ""))
+    m_l2 = re.search(r"≥\s*([\d,]+)\s*字才稱\s*L2\s*候選", text)
+    m_fail = re.search(r"<\s*([\d,]+)\s*字原則不及格", text)
+    m_src = re.search(r"`?sources`?\s*≥\s*(\d+)\s*筆（建議\s*≥\s*(\d+)\s*筆", text)
+    if not (m_l2 and m_fail and m_src):
+        return None, (f"SCHEMA {version} 形式門檻抽不到 "
+                      f"(L2候選字數={'有' if m_l2 else '缺'}/不及格字數={'有' if m_fail else '缺'}/"
+                      f"sources下限與建議={'有' if m_src else '缺'}), 不用寫死值放行")
+    thresholds = {"main_chars_l2": _num(m_l2.group(1)),
+                  "main_chars_fail": _num(m_fail.group(1)),
+                  "sources_min": int(m_src.group(1)),
+                  "sources_recommended": int(m_src.group(2))}
+    return {"version": version, "path": str(path), "thresholds": thresholds}, None
 
 def split_frontmatter(text):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
@@ -192,7 +210,9 @@ def source_rel_of(path, files):
     hits = [r for r, f in files.items() if f["stem"] == stem]
     return hits[0] if len(hits) == 1 else None
 
-def check_file(path, link_files=None, self_check=False):
+def check_file(path, link_files=None, self_check=False, thresholds=None):
+    if thresholds is None:
+        raise ValueError("thresholds 必填: 形式門檻須由 parse_schema 現抽, 不用寫死值")
     text = Path(path).read_text(encoding="utf-8")
     fm, body = split_frontmatter(text)
     secs = sections(body)
@@ -213,15 +233,15 @@ def check_file(path, link_files=None, self_check=False):
     if qm: grade += qm.group(1)
     if not re.search(r"L[012]", grade):
         warns.append("frontmatter 無 L 分級欄位 (quality/grade/level), 分級只在報告不在條目")
-    if fm.get("status") == "active" and main_chars < 500:
-        fails.append(f"status active 但主文僅 {main_chars} 字 (<500), L1 冒充 L2")
-    elif main_chars < 1500:
-        warns.append(f"主文 {main_chars} 字 (<1500), L2 候選下限未達, 須附錄豁免理由+簽核")
+    if fm.get("status") == "active" and main_chars < thresholds["main_chars_fail"]:
+        fails.append(f"status active 但主文僅 {main_chars} 字 (<{thresholds['main_chars_fail']}), L1 冒充 L2")
+    elif main_chars < thresholds["main_chars_l2"]:
+        warns.append(f"主文 {main_chars} 字 (<{thresholds['main_chars_l2']}), L2 候選下限未達, 須附錄豁免理由+簽核")
     # sources 硬門檻形式面
-    if len(sources) < 2:
-        fails.append(f"sources {len(sources)} 筆 (<2), 硬門檻2不過")
-    elif len(sources) < 3:
-        warns.append("sources 2 筆, 建議 >=3")
+    if len(sources) < thresholds["sources_min"]:
+        fails.append(f"sources {len(sources)} 筆 (<{thresholds['sources_min']}), 硬門檻2不過")
+    elif len(sources) < thresholds["sources_recommended"]:
+        warns.append(f"sources {len(sources)} 筆, 建議 >={thresholds['sources_recommended']}")
     if urls and not non_fb:
         fails.append("Facebook-only 來源, 硬門檻2不過 (臉書是線索非主來源)")
     if len(domains) < 2 and len(sources) >= 2:
@@ -314,7 +334,8 @@ def main():
     link_files = build_link_index(args.repo_root, files) if args.repo_root else None
     if link_files is not None:
         print(f"wikilink 索引: {args.repo_root} 共 {len(link_files)} 檔")
-    results = [check_file(f, link_files, self_check=args.self_check_l2) for f in files]
+    results = [check_file(f, link_files, self_check=args.self_check_l2,
+                          thresholds=schema["thresholds"]) for f in files]
     # Q13W stale 到期懸崖: 同日到期 >=5 篇警告 (全庫層級)
     from collections import Counter
     stale_counts = Counter(r["self_check"].get("stale_after") for r in results if r["self_check"].get("stale_after"))
@@ -350,6 +371,10 @@ def main():
                           "results": results}, ensure_ascii=False, indent=1))
     else:
         print(f"SCHEMA 版本: {schema['version']} 來源: {schema['path']}")
+        t = schema["thresholds"]
+        print(f"形式門檻 (SCHEMA 現抽): 主文 L2 候選 >={t['main_chars_l2']} 字 / "
+              f"不及格 <{t['main_chars_fail']} 字 / sources >={t['sources_min']} 筆"
+              f" (建議 >={t['sources_recommended']})")
         if args.self_check_l2:
             print("推前自驗 L2: 七類硬門檻 FAIL 擋下, 自驗未過禁止 push (形式全過=形式L2候選, 非 publishable)")
         for r in results:
