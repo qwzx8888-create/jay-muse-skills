@@ -203,3 +203,11 @@
 - promise 稽核：十步與 2026-12-28 實作驗證流程逐項對齊（統整三類、來源登記 repo＋網頁＋附件＋圖片、總報告、脫敏公開 PR、驗證子代理唯讀對帳、補正、三家複審、使用者確認、交接、最後封存）；實證數字（自統整漏 17 類）照實標日期；觸發實測 skill_search 三組查詢（聊天室封存轉移交接、封存開新的一間交接、聊天室輪替）皆排第一（2026-12-29）；depends_on publish_gate、ai_team_consult 與正文提及一致、皆存在於本庫；無隨附腳本、無未實作自動化宣稱。
 - security 稽核：隱私 pattern grep（信箱、裝置名、本機路徑、帳號、私人連結、token 樣式）零命中；純程序文字、無腳本、無憑證處理、無外部程式安裝指示；正文通用化（使用者／協作者），無私人環境細節。
 - verdict：1 領 S1 上架待交叉審核，實跑證據（2026-12-28 端到端封存轉移）具備待審核方確認 S2 標示。
+
+## 2026-12-29 更新批次（麻糬 1 領，待阿文交叉審核）
+
+- 範圍：github_public_push_gate 1.0.0→1.1.0（skills-mochi/）gate1 接入 Presidio 機械預掃，新增 `scripts/presidio_prescan.py`、`scripts/test_presidio_prescan.py`、`scripts/presidio-requirements.txt`；SKILL.md 第 5 步、README 清單、CHANGELOG 未發布節同步。publish_gate 組態正本不動，本領只接執行步驟。
+- promise 稽核：腳本承諾逐項實測（2026-12-29）——合成樣本 14 例（身分證／統編 checksum 正誤、手機／市話／+886、email、信用卡 Luhn 正誤、虛構姓名地址、史料文本、Hanlo 乾淨段落、混合多類型）presidio 與 regex 雙引擎結構化命中／漏報 14/14；exit code 實測（命中 1、乾淨 0、工具缺失 2 不靜默放行）；allowlist 放行結構化實測擋下；公開技能文本 12,118 字結構化零命中、弱提示垃圾過濾後 25 領 2.06／千字（未過濾 6.1／千字，超過退出門檻 5，過濾規則與數字寫入腳本）；弱提示漏報史料人名照實標弱提示定位。description 未改，免重驗觸發；depends_on 未變。
+- security 稽核：第三方程式碼威脅建模——presidio-analyzer 2.2.366（Microsoft Presidio，MIT，免費非中資）wheel sha256 與 PyPI digest 相符，spacy 3.8.21、zh/en_core_web_sm 3.8.0 wheel sha256 對 GitHub release digest，釘版寫入 presidio-requirements.txt；隔離 venv＋隔離 HOME 安裝實測（約 386 MB），腳本不自動安裝套件或 skill、不連網路、本機離線批次；測試只用合成資料（checksum 生成虛構號碼、全零尾碼電話、example.invalid 信箱、公開測試卡號形狀）；輸出只印類型與位置，不印命中原文。新增行隱私 pattern grep（信箱、裝置名、本機路徑、帳號、token 樣式）零命中（合成 email 以字串拼接避開 pattern 本身，測試檔註明）。
+- 脫敏：腳本與正文無私人路徑、帳號、裝置名；本機 venv 路徑不進公開版，安裝寫通用隔離 venv 步驟。
+- verdict：1 領更新待交叉審核；宣稱上限照實測數字，不宣稱弱提示可取代人工複查。

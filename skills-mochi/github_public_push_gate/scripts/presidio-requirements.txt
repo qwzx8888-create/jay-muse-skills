@@ -1,0 +1,19 @@
+# publish_gate gate1 機械預掃釘版（2026-12-29 實測，隔離 venv + 隔離 HOME）
+# 威脅建模：第三方程式碼釘版 + sha256 對 digest、隔離 HOME、合成素材測試、
+# 不自動安裝 skill、免費無中資（Presidio 為 Microsoft 開源、MIT）。
+# 安裝（人工步驟，腳本不自動安裝）：先建隔離 venv 與隔離 HOME，
+# TMPDIR 指到有空間處（/tmp 太小時模型 wheel 會爆），再
+#   pip install -r presidio-requirements.txt
+# wheel sha256（2026-12-29 下載實測，與 PyPI／GitHub release digest 相符）：
+#   presidio_analyzer-2.2.366-py3-none-any.whl
+#     ae5f29b92d3751521ecc6e5d59b93167381488692c371f9816af72681d3592a9
+#   zh_core_web_sm-3.8.0-py3-none-any.whl
+#     7de3bd267176b9b2a8defb6997c1cd296da16c57b5e712f72ea44a51755421c8
+#   en_core_web_sm-3.8.0-py3-none-any.whl
+#     1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+# venv 約 386 MB，適合批次預掃、不適合逐鍵即時。升級先重跑合成回歸測試
+# （test_presidio_prescan.py）並更新本檔釘版與 sha256，才可換版。
+presidio-analyzer==2.2.366
+spacy==3.8.21
+zh_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl#sha256=7de3bd267176b9b2a8defb6997c1cd296da16c57b5e712f72ea44a51755421c8
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85

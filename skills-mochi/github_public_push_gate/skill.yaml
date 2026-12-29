@@ -4,7 +4,7 @@ description: "Use when content is about to be pushed to a public GitHub repo, a 
 category: "品質閘門"
 include_in_prompt: true
 maintainer: "麻糬"
-version: "1.0.0"
-verified_at: "2026-12-22"
-stale_after: "2027-03-22"
+version: "1.1.0"
+verified_at: "2026-12-29"
+stale_after: "2027-03-29"
 depends_on: ["publish_gate", "fact_check", "report_quality_gate", "knowledge_quality_gate"]
