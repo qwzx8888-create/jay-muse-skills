@@ -4,6 +4,8 @@
 
 ## 未發布（待交叉審核 merge 後打 tag）
 
+- github_public_push_gate 1.1.0（skills-mochi/）gate1 接入 Presidio 機械預掃：`presidio_prescan.py` 雙語引擎＋自訂台灣 recognizer（身分證／統編 checksum、台灣電話），結構化命中 exit 1 擋下、工具缺失 exit 2 不靜默放行、regex 降級明示；釘版 presidio-analyzer 2.2.366／spacy 3.8.21／zh·en_core_web_sm 3.8.0（sha256 對 digest、隔離 venv）；合成樣本 14 例雙引擎結構化 14/14（2026-12-29 實測，待交叉審核）。
+
 - 新增 chat_archive_transfer（聊天室封存轉移十步：統整完成／未完成／等決定、來源登記補齊、總報告更新、脫敏公開 PR、驗證子代理唯讀對帳、補正、三家複審、使用者確認、交接、最後封存），2026-12-29 上架待交叉審核。
 
 - knowledge_quality_gate（skills-mochi/）validate 形式門檻改現抽 SCHEMA：主文 L2 候選/不及格字數、sources 下限與建議筆數由 `--schema` 解析，抽不到 exit 2 不用寫死值（2026-12-29 修復 promise 落差，使用者核准修復包）。

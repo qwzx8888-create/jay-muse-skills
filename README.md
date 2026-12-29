@@ -68,7 +68,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 麻糬技能（`skills-mochi/`，維護者：麻糬）：
 
 - ai_worker_dispatch：AI worker 派工規則，通道選擇、額度排隊、任務包（維護者：麻糬）
-- github_public_push_gate：GitHub 推公開完整檢查門，sync／lint／gate／讀回（維護者：麻糬）
+- github_public_push_gate：GitHub 推公開完整檢查門，sync／lint／Presidio 機械預掃 gate／讀回（維護者：麻糬）
 - knowledge_quality_gate：知識品質閘門，分級、三查、硬門檻（維護者：麻糬）
 - taiwan_knowledge_base_verification：台灣知識庫五家查核、原文裁決、批次公開（維護者：麻糬）
 - email_management_bulk_cleanup：大信箱分階段整理，盤點、分類核准、搬移後重數（維護者：麻糬）

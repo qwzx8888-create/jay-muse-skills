@@ -63,7 +63,8 @@ exit 2 擋下不放行。七類全部 FAIL 擋推（不是 WARN）：
 - 免費版 AI 附連結仍可能亂說：定稿主張與來源不符以原文為準修正，並記錄證據。
 
 ### 5. publish_gate 兩關（引用 publish_gate skill）
-- gate1 隱私 grep 零命中：信箱、裝置名、本機路徑、聊天/專案連結、帳號清單、私人 repo 路徑、移出公開的人名。命中就擋，修完再 grep。
+- gate1 機械預掃先行（2026-12-29 接入）：對 staging 全部文本跑 `scripts/presidio_prescan.py <staging目錄>`（Presidio 雙語引擎＋自訂台灣 recognizer，組態與定位見 publish_gate「第一關機械預掃」節；釘版與隔離 venv 安裝見 `scripts/presidio-requirements.txt`，腳本不自動安裝、不連網路）。exit 1 結構化命中（身分證／統編／電話／email／信用卡）即 P0 候選擋下，人工處置後重跑；exit 2 工具／模型缺失擋下，不靜默放行（明示 `--engine regex` 降級只掃結構化時，證據註明 engine 與原因）；PERSON／LOCATION 弱提示人工掃過，allowlist 只抑制弱提示。記錄只寫類型與位置，不抄命中原文進 PR／公開證據。合成回歸測試 `scripts/test_presidio_prescan.py`（14 例 synthetic，2026-12-29 presidio／regex 雙引擎結構化命中／漏報 14/14；公開技能文本 12,118 字結構化零命中、弱提示過濾後 2.06／千字）。
+- gate1 隱私 grep 零命中：信箱、裝置名、本機路徑、聊天/專案連結、帳號清單、私人 repo 路徑、移出公開的人名。命中就擋，修完再 grep。預掃通過取代不了 grep 與人工複查。
 - gate2 三家制：兩家獨立輸出、第三家審查，查安全/隱私非內容校正；批次規模隨專案（台灣史約 10、小專案 3–5）；證據重用一條龍定稿紀錄逐宣稱對照，不重燒五家；公開版新宣稱退回佇列。
 
 ### 6. Push / PR
