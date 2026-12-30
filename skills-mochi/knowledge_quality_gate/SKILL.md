@@ -155,3 +155,15 @@ python3 skills-mochi/knowledge_quality_gate/scripts/test_self_check_l2.py  # 七
 ## SCHEMA 引用口徑（2026-12-21 Issue #96，差異表 #8）
 
 分級、歸屬主張/事實主張、編者思考節、留言兩種未核實、敏感指控、slug 中性化與 Q1–Q18 的定義以剛 sync 的公開 repo `SCHEMA.md` 為單一出處（v2.12.0 待維護者定版，PR #97）；本 skill 上文摘要與 SCHEMA 衝突時以 SCHEMA 為準，不複述副本維護。本 skill 只留本地執行細節：五家證據附錄格式、推前自驗程序、交叉簽流程。Q14–Q18 機械檢查在 taiwan_knowledge_base_verification 的 check_note_architecture.py（只擋缺節與標記矛盾，宣稱收斂）；validate 腳本 Q14–Q18 實作待同步，未實作前不得宣稱 validate 已擋。
+
+## prep 連結對帳（2026-12-30 漏收教訓，機械硬門檻）
+
+根源：prep 有影片 id 與時間標記，定稿 sources/正文卻漏收最重要連結，使用者發現才補。定稿推公開前逐篇跑：
+
+```bash
+python3 skills-mochi/knowledge_quality_gate/scripts/check_prep_links.py --note <定稿.md> <prep/prompt檔...>
+```
+
+- prep/prompt 內主題材料外部連結（URL、YouTube 影片 id 含裸 id 明記）逐條須出現在定稿 sources 或正文（youtu.be/ID 與 watch?v=ID 視為同一，正規化比對）；漏收 FAIL exit 1 擋推，補入 sources（公開連結、type 照 SCHEMA 受控詞彙）或明標扣留理由後重跑。
+- facebook.com 連結屬公開邊界扣留範圍，預設另列不擋（--include-facebook 可一併查）；私人/朋友限定連結不入公開、只列清單。
+- 實測：漏收案例舊版 FAIL 抓到影片 id 漏收、修正版 PASS。
