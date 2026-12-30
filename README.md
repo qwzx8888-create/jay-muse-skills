@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 37 領 Muse 雲端自訂 SKILL（skills-mochi 另 5 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
+這是 2026-12-11 起陸續做好的 37 領 Muse 雲端自訂 SKILL（skills-mochi 另 6 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -72,6 +72,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - knowledge_quality_gate：知識品質閘門，分級、三查、硬門檻（維護者：麻糬）
 - taiwan_knowledge_base_verification：台灣知識庫五家查核、原文裁決、批次公開（維護者：麻糬）
 - email_management_bulk_cleanup：大信箱分階段整理，盤點、分類核准、搬移後重數（維護者：麻糬）
+- batch_scheduler：大批次等待／平行分派，依賴圖＋資源池＋背壓＋鏈式回收（維護者：麻糬）
 
 ## 協作方式（fork 與交叉審核）
 

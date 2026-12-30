@@ -1,0 +1,10 @@
+name: "batch_scheduler"
+title: "大批次等待／平行分派"
+description: "Use when running a large batch or queue-clearing job, including phrases like 大批次, 整批, 清空佇列, 一條龍, 多件並行, 背壓, or 瓶頸排隊; builds a dependency DAG and resource pools to split waiting vs parallel dispatch with backpressure and chained recycling. Do not use for AI channel selection (ai_worker_dispatch), Taiwan-history finalization (taiwan_knowledge_base_verification), or public-push gating (github_public_push_gate, publish_gate)."
+category: "流程排程"
+include_in_prompt: true
+maintainer: "麻糬"
+version: "1.0.0"
+verified_at: "2026-12-30"
+stale_after: "2027-06-30"
+depends_on: ["ai_worker_dispatch", "taiwan_knowledge_base_verification", "github_public_push_gate", "publish_gate"]
