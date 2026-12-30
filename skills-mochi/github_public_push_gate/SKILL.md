@@ -102,3 +102,6 @@ exit 2 擋下不放行。七類全部 FAIL 擋推（不是 WARN）：
 - 附錄/frontmatter 一致性：附錄 L×F/publishable 宣稱與 frontmatter 矛盾 FAIL。
 - 連結死鏈抽查 validate --check-links N（GET，404 FAIL，403/429/逾時 WARN 無法確認）。
 - git 歷史信箱 lint --git-repo（只印短碼不印信箱；歷史接受 WARN，止血線後新 commit FAIL）。
+
+## prep 連結對帳（2026-12-30 漏收教訓，推前必跑）
+定稿批次推公開前逐篇跑 knowledge_quality_gate 的 `scripts/check_prep_links.py --note <定稿.md> <prep/prompt檔...>`：prep 主題材料外部連結/影片 id 未出現在定稿 sources/正文 = FAIL 擋推（facebook 連結扣留另列不擋）。證據附輸出；漏收補齊重跑 PASS 才 push。
