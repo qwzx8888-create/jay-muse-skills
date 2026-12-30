@@ -2,6 +2,10 @@
 
 版號規則：加新主題升 minor、只修錯字升 patch、大改結構升 major。打 tag 加寫 Release 才算一個版本。
 
+## 未發布（待交叉審核 merge 後打 tag）
+
+- 新增 batch_scheduler（skills-mochi/，大批次等待／平行分派：依賴圖 DAG 三型邊、資源池分雲端／私人 Chrome／額度三池、waiting_on＋owner＋機械可判解鎖、仝檔序列化、WIP 背壓 open PR 提醒線 3／佇列上限 20、鏈式回收；臉書一條龍 146 件實跑對照），2026-12-30 使用者核可、阿文專線討論吸收後上架待交叉審核。
+
 ## v1.1.0 — 2026-12-29
 
 - github_public_push_gate 1.1.0（skills-mochi/）gate1 接入 Presidio 機械預掃：`presidio_prescan.py` 雙語引擎＋自訂台灣 recognizer（身分證／統編 checksum、台灣電話），結構化命中 exit 1 擋下、工具缺失 exit 2 不靜默放行、regex 降級明示；釘版 presidio-analyzer 2.2.366／spacy 3.8.21／zh·en_core_web_sm 3.8.0（sha256 對 digest、隔離 venv）；合成樣本 14 例雙引擎結構化 14/14（2026-12-29 實測，PR #16，阿文交叉審核 approve）。
