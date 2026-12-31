@@ -1,3 +1,7 @@
+---
+name: github_public_push_gate
+description: GitHub 推公開完整檢查門（second-brain 公開批次／PR 前總檢查）。任何內容要推公開 repo、開 PR、公開批次 staging、送阿文審查、publish_gate 之前自動觸發，逐項檢查 sync fork、批次完整性四邊、格式 lint、事實抽查、publish_gate 兩關、push/PR 讀回、PR 留痕交接，任一項不過就停下不推。觸發詞：推公開、推去公開、開 PR、批次送審、公開批次、送阿文審查、push 公開、public batch、open a PR、publish to GitHub、這批好了推上去、修正 push 同一分支。不用於私人 repo 推送、只查連結（report_quality_gate）、只查主張（fact_check）、一般程式 PR（code_pr）、私人草稿整理。
+---
 
 # github_public_push_gate：GitHub 推公開完整檢查門
 
@@ -10,7 +14,7 @@
 
 ## 觸發／不觸發
 觸發（任一即主動用，不必等使用者提醒）：推公開 repo、開 PR、公開批次 staging 準備、送阿文審查、publish_gate、審查退回修正 push 同一分支、merge 後 sync fork。
-不觸發：私人 repo 推送（<private-repo> 等）、私人草稿/雲端準備、只查連結/主張/引用登記、一般程式碼 PR。
+不觸發：私人 repo 推送（second-brain-private 等）、私人草稿/雲端準備、只查連結/主張/引用登記、一般程式碼 PR。
 
 ## 檢查清單（逐項執行，附證據；不過就停）
 
@@ -32,7 +36,7 @@
 不開 PR，無繞道旗標（2026-12-17 使用者硬門檻：自驗缺口用
 自動化補、靠記憶感覺無用）。
 先跑本 skill 的 lint 腳本（必帶剛 sync 的 SCHEMA），輸出不過就修到全過：
-`python3 skills-mochi/github_public_push_gate/scripts/lint_notes.py --schema <sync後的SCHEMA.md> --repo-root <sync後repo根目錄> <staging目錄>`（--repo-root 必帶：wikilink 解析檢查用）
+`python3 ~/workspace/custom-skills/github_public_push_gate/scripts/lint_notes.py --schema <sync後的SCHEMA.md> --repo-root <sync後repo根目錄> <staging目錄>`（--repo-root 必帶：wikilink 解析檢查用）
 lint 內建串接 knowledge_quality_gate 的推前自驗 L2 同一檢查
 （scripts/self_check_l2.py strict 模式，作者亦可先跑
 `validate_quality.py --self-check-l2` 自驗清零再送 lint）；自驗模組缺失
@@ -56,6 +60,7 @@ exit 2 擋下不放行。七類全部 FAIL 擋推（不是 WARN）：
 - 正文「出處與回訪」段齊全（PR #9 0/9 的教訓）：出處類型（個人/粉專/社團/機構）+名稱+連結+回訪入口標記。
 - 留言遮名：一般留言者遮名+日期、無 profile 連結；公開人物/原作者/專家以公開身分可全名；高風險只摘要。
 - wikilinks 真解析（2026-12-17 使用者規則，與 knowledge_quality_gate 同一檢查）：連結須連到 repo 內實際檔案位置，新寫/改寫一律路徑式 `[[notes/<分類>/<slug>|顯示名]]`；title 不參與解析，寫中文名無對應檔名/alias 即斷鏈。lint 帶 --repo-root 建路徑/stem/alias 索引：斷鏈/同名歧義/自連 FAIL 擋推，單向（目標無反向連結）/alias-only/裸 stem WARN，既有篇反向未補列 PR 已知缺口、批次清單補、簽核 publishable 前清零。未帶 --repo-root 的 lint 結果不算 wikilink 過。
+- **mirror-manifest 覆蓋（2026-12-30 PR #153–#182 教訓，機械硬門檻）**：本批每一新頁必先在本分支 `mirror-manifest.json` 補列（owner：notes/taiwan-culture/ = mochi、其餘 arwen；notebook 照時期/分類分本、超 50 開第二本；status=pending，merge 鏡像後回填 mirrored+hash），推前跑 `python3 ~/workspace/custom-skills/github_public_push_gate/scripts/check_manifest_coverage.py --manifest <本分支mirror-manifest.json> <本批新頁repo相對路徑...>`，FAIL（未列/重複/owner 錯/超 50/status 不合法）擋下不推、不開 PR；manifest 讀不到 exit 2 同擋。**批次節奏（2026-12-30 使用者定案）：每批 3 篇推、merge 才推下一批**，禁止一次堆疊多領 PR（manifest 逐領補造成堆疊衝突、單一收尾 PR 與筆記 PR CI 互為前置無法同時綠）；大批次等審查專線呼叫阿文即時審，不等隔天 SYNC。
 
 ### 4. 事實抽查（逐篇對原文/公開來源）
 - 日期（遺書/槍決/發表/竣工等）、ISBN 與出版資訊（出版社、年份、版次）、作者/詞曲 credit、人名地名——逐項開原文或公開機構來源核對，不憑定稿記憶。
@@ -63,13 +68,13 @@ exit 2 擋下不放行。七類全部 FAIL 擋推（不是 WARN）：
 - 免費版 AI 附連結仍可能亂說：定稿主張與來源不符以原文為準修正，並記錄證據。
 
 ### 5. publish_gate 兩關（引用 publish_gate skill）
-- gate1 機械預掃先行（2026-12-29 接入）：對 staging 全部文本跑 `scripts/presidio_prescan.py <staging目錄>`（Presidio 雙語引擎＋自訂台灣 recognizer，組態與定位見 publish_gate「第一關機械預掃」節；釘版與隔離 venv 安裝見 `scripts/presidio-requirements.txt`，腳本不自動安裝、不連網路）。exit 1 結構化命中（身分證／統編／電話／email／信用卡）即 P0 候選擋下，人工處置後重跑；exit 2 工具／模型缺失擋下，不靜默放行（明示 `--engine regex` 降級只掃結構化時，證據註明 engine 與原因）；PERSON／LOCATION 弱提示人工掃過，allowlist 只抑制弱提示。記錄只寫類型與位置，不抄命中原文進 PR／公開證據。合成回歸測試 `scripts/test_presidio_prescan.py`（14 例 synthetic，2026-12-29 presidio／regex 雙引擎結構化命中／漏報 14/14；公開技能文本 12,118 字結構化零命中、弱提示過濾後 2.06／千字）。
+- gate1 機械預掃先行（2026-12-29 接入，編號 5-a）：對 staging 全部文本跑 `scripts/presidio_prescan.py <staging目錄>`（Presidio 雙語引擎＋自訂台灣 recognizer，組態與定位見 publish_gate「第一關機械預掃」節；釘版與隔離 venv 安裝見 `scripts/presidio-requirements.txt`，腳本不自動安裝）。exit 1 結構化命中（身分證／統編／電話／email／信用卡）即 P0 候選擋下，人工處置後重跑；exit 2 工具／模型缺失擋下，不靜默放行（明示 `--engine regex` 降級只掃結構化時，證據註明 engine 與原因）；PERSON／LOCATION 弱提示人工掃過，allowlist 只抑制弱提示。記錄只寫類型與位置，不抄命中原文進 PR／公開證據。合成回歸測試 `scripts/test_presidio_prescan.py`（14 例，2026-12-29 雙引擎結構化 14/14）。
 - gate1 隱私 grep 零命中：信箱、裝置名、本機路徑、聊天/專案連結、帳號清單、私人 repo 路徑、移出公開的人名。命中就擋，修完再 grep。預掃通過取代不了 grep 與人工複查。
 - gate2 三家制：兩家獨立輸出、第三家審查，查安全/隱私非內容校正；批次規模隨專案（台灣史約 10、小專案 3–5）；證據重用一條龍定稿紀錄逐宣稱對照，不重燒五家；公開版新宣稱退回佇列。
 
 ### 6. Push / PR
-- 前置確認：第 3 步 lint+自驗 FAIL 0（證據附輸出），FAIL >0 禁止 push，先修再重跑；WARN 逐項登記/說明（粉專回訪等合理例外）。
-- GitHub 寫入一律 gh（2026-12-22 與阿文對齊）：連接器只讀取（查 PR／Issue 現況），開分支、push、開 PR、留言、review、merge 全走 gh（<your-github-account>，免核准卡）；公開邊界與使用者批次核准不變。推前先向使用者講清 repo/分支/檔案數，一次一個 push 任務（2026-12-16 核准卡描述混淆教訓）。
+- 前置確認：第 3 步 lint+自驗 FAIL 0 且 manifest 覆蓋檢查 PASS（證據附兩者輸出），任一 FAIL 禁止 push，先修再重跑；WARN 逐項登記/說明（粉專回訪等合理例外）。
+- GitHub 寫入一律 gh（2026-12-22 與阿文對齊）：連接器只讀取（查 PR／Issue 現況），開分支、push、開 PR、留言、review、merge 全走 gh（qwzx8888-create，免核准卡）；公開邊界與使用者批次核准不變。推前先向使用者講清 repo/分支/檔案數，一次一個 push 任務（2026-12-16 核准卡描述混淆教訓）。
 - push 後**讀回** head commit 與檔案數，與 staging 一致才開 PR。
 - PR 描述含：批次清單、移出公開件說明、gate1/gate2 證據、已知缺口（P2）、index 待阿文更新（index/CHANGELOG 由阿文維護，本邊不動）。
 
